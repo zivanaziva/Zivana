@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#f59e0b">
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
@@ -19,14 +19,42 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
-    var savedTheme = localStorage.getItem('wistara_theme') || 'light';
-    var savedOpacity = localStorage.getItem('wistara_opacity') || '1';
+    if (localStorage.getItem('wistara_theme_rev') !== 'amber-v1') {
+      localStorage.setItem('wistara_theme', 'amber-gold');
+      localStorage.setItem('wistara_opacity', '0.88');
+      localStorage.setItem('wistara_theme_rev', 'amber-v1');
+    }
+    var savedTheme = localStorage.getItem('wistara_theme') || 'amber-gold';
+    var savedOpacity = localStorage.getItem('wistara_opacity') || '0.88';
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.style.setProperty('--panel-opacity', savedOpacity);
   </script>
 
   <style>
-    :root { --panel-opacity: 1; }
+        :root { --panel-opacity: 0.88; }
+    :root[data-theme="amber-gold"] {
+      --bg-image: radial-gradient(circle at 18% 12%, rgba(217, 119, 6, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(180, 83, 9, 0.18) 0%, transparent 50%),
+                  linear-gradient(160deg, #0b0e14 0%, #151821 52%, #0c0f16 100%);
+      --bg-color: #0d1016;
+      --panel-bg: rgba(26, 30, 39, var(--panel-opacity));
+      --panel-border: 1.5px solid rgba(245, 158, 11, 0.42);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --primary-grad: linear-gradient(135deg, #fbbf24, #d97706);
+      --input-bg: rgba(19, 23, 31, 0.92);
+      --input-border: rgba(245, 158, 11, 0.55);
+      --nav-bg: rgba(21, 25, 33, 0.96);
+      --menu-icon-bg: rgba(120, 53, 15, 0.34);
+      --table-header: rgba(146, 64, 14, 0.36);
+      --table-border: #d97706;
+      --color-success: #22c55e;
+      --color-warning: #f59e0b;
+      --color-danger: #ef4444;
+      --color-blue: #38bdf8;
+    }
     /* --- 1-8: SOLID & BASIC --- */
 
     /* === 6 TEMA ROBOT / CYBERPUNK TAMBAHAN === */
@@ -244,45 +272,85 @@
     .theme-btn:active { transform: scale(0.95); }
     .input-profil { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--input-border); background: var(--panel-bg); color: var(--text-main); font-weight: 700; margin-bottom: 10px; font-family: inherit; box-sizing: border-box; transition: 0.3s; }
   
-    /* === BORDER FUTURISTIK ADAPTIF: WARNA SELALU MENGIKUT TEMA AKTIF === */
-    .glass-panel, .card, .menu-item {
+    /* === GAYA PANEL & ICON BERSIH (AKSEN WARNA & ICON SESUAI REFERENSI) === */
+    .glass-panel, .card {
       position: relative;
-      border-color: var(--primary) !important;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent),
-                  0 0 16px color-mix(in srgb, var(--primary) 10%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--primary) 42%, transparent) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28),
+                  0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent) !important;
     }
     .glass-panel::before, .card::before, .menu-item::before {
-      content:"";
-      position:absolute; inset:7px; pointer-events:none; z-index:0;
-      border:1px solid color-mix(in srgb, var(--primary) 38%, transparent);
-      clip-path: polygon(0 0, 17% 0, 18% 5%, 82% 5%, 83% 0, 100% 0, 100% 17%, 95% 18%, 95% 82%, 100% 83%, 100% 100%, 83% 100%, 82% 95%, 18% 95%, 17% 100%, 0 100%, 0 83%, 5% 82%, 5% 18%, 0 17%);
-    }
-    .glass-panel > *, .card > *, .menu-item > * { position:relative; z-index:1; }
-    .menu-item { border:2px solid var(--primary) !important; }
-    .menu-icon { border-color:var(--primary) !important; box-shadow:0 0 12px color-mix(in srgb,var(--primary) 22%,transparent); }
-    .card-title { border-bottom-color:var(--primary) !important; }
-
-
-
-    /* ===== PERAPIAN MENU ICON: tidak ada garis yang turun/menabrak nama ===== */
-    .menu-item::before {
       display: none !important;
       content: none !important;
     }
+    .card-title {
+      border-bottom: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent) !important;
+    }
+
+    /* ===== DASHBOARD MENU ICON: ROUNDED SQUARE + BORDER & TINT AKSEN ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px 12px;
+      margin: 16px 0 6px;
+    }
     .menu-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
+      padding: 0;
       border: 0 !important;
       background: transparent !important;
       box-shadow: none !important;
       outline: none !important;
-      overflow: visible !important;
-      align-items: center;
-      justify-content: flex-start;
+      cursor: pointer;
+      text-align: center;
     }
     .menu-icon {
+      position: relative;
       flex: 0 0 58px;
-      margin-left: auto;
-      margin-right: auto;
-      margin-bottom: 9px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 8px;
+      border-radius: 16px !important;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 78%, transparent) !important;
+      background: color-mix(in srgb, var(--primary) 16%, rgba(20, 16, 12, 0.78)) !important;
+      color: var(--primary) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 20%, transparent),
+                  inset 0 0 10px color-mix(in srgb, var(--primary) 12%, transparent) !important;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      overflow: hidden;
+      animation: none !important;
+    }
+    .menu-icon::before,
+    .menu-icon::after {
+      display: none !important;
+      content: none !important;
+    }
+    .menu-icon i {
+      position: relative;
+      z-index: 2;
+      font-size: 1.7rem;
+      color: var(--primary) !important;
+      line-height: 1;
+      filter: none;
+    }
+    .menu-item:hover .menu-icon,
+    .menu-item:focus-visible .menu-icon {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 34%, transparent),
+                  inset 0 0 12px color-mix(in srgb, var(--primary) 18%, transparent) !important;
+      filter: brightness(1.06);
+    }
+    .menu-item:active .menu-icon {
+      transform: scale(.93);
+      filter: brightness(.94);
     }
     .menu-text {
       display: block;
@@ -291,153 +359,15 @@
       margin: 0;
       padding: 0 2px;
       text-align: center;
-      line-height: 1.15;
-      position: relative;
-      z-index: 3;
-    }
-
-    /* ===== DASHBOARD MENU: SOLID • CLEAN • FRIENDLY ===== */
-    .menu-grid {
-      gap: 15px 13px;
-      margin: 16px 0 6px;
-    }
-
-    .menu-item {
-      position: relative;
-      min-width: 0;
-      padding: 0;
-      border: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      outline: none !important;
-    }
-
-    /* Ikon dibuat solid dan membulat — tanpa garis futuristik/robot */
-    .menu-icon {
-      position: relative;
-      isolation: isolate;
-      width: 58px;
-      height: 58px;
-      margin-bottom: 8px;
-      border: 0 !important;
-      border-radius: 17px;
-      background: transparent !important;
-      color: var(--primary) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 14px color-mix(in srgb, var(--primary) 28%, transparent);
-      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
-      overflow: hidden;
-      animation: none !important;
-    }
-
-    /* Sedikit efek permukaan, bukan efek robot */
-    .menu-icon::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: transparent;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .menu-icon::after {
-      display: none !important;
-      content: none !important;
-    }
-
-    .menu-icon i {
-      position: relative;
-      z-index: 2;
-      font-size: 1.75rem;
-      color: var(--primary) !important;
-      line-height: 1;
-      filter: none;
-    }
-
-    .menu-item:hover .menu-icon,
-    .menu-item:focus-visible .menu-icon {
-      box-shadow: 0 8px 18px color-mix(in srgb, var(--primary) 38%, transparent);
-      filter: brightness(1.04);
-    }
-
-    .menu-item:active .menu-icon {
-      transform: scale(.93);
-      filter: brightness(.94);
-    }
-
-    .menu-text {
-      position: relative;
-      z-index: 2;
+      line-height: 1.2;
+      font-size: 0.72rem;
       font-weight: 800;
-    }
-
-    /* Hilangkan kedipan/putaran pada ikon */
-    @keyframes iconBorderBlink {
-      0%, 100% { opacity: 1; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .menu-icon, .menu-icon::before { animation: none !important; }
-    }
-
-    /* ===== BORDER PANEL TETAP HALUS ===== */
-    .glass-panel:first-child {
-      animation: mainBorderBlink 4.5s ease-in-out infinite;
-    }
-
-    .dash-marquee {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-      margin-top: 8px !important;
-      padding: 2px 0;
-      box-sizing: border-box;
       color: var(--text-main);
-      font-size: 0.78rem !important;
-      font-weight: 800 !important;
-    }
-
-    .dash-marquee-track {
-      display: inline-flex;
-      width: max-content;
-      will-change: transform;
-      animation: wistaraMarquee 14s linear infinite;
-    }
-
-    .dash-marquee-track span {
-      display: inline-block;
-      padding-right: 70px;
-    }
-
-    @keyframes mainBorderBlink {
-      0%, 100% {
-        border-color: color-mix(in srgb, var(--primary) 55%, transparent);
-        box-shadow: 0 8px 20px rgba(0,0,0,.08), 0 0 0 0 transparent;
-      }
-      50% {
-        border-color: color-mix(in srgb, var(--primary) 75%, white);
-        box-shadow: 0 8px 20px rgba(0,0,0,.08), 0 0 12px color-mix(in srgb, var(--primary) 20%, transparent);
-      }
-    }
-
-    @keyframes wistaraMarquee {
-      from { transform: translateX(100%); }
-      to { transform: translateX(-100%); }
-    }
-
-
-    /* ===== BORDER BERKEDIP + TEKS BERJALAN ===== */
-    .menu-icon {
-      animation: iconBorderBlink 1.8s ease-in-out infinite;
       position: relative;
+      z-index: 2;
     }
-    .glass-panel:first-child {
-      animation: mainBorderBlink 2.2s ease-in-out infinite;
-    }
+
+    /* ===== TEKS BERJALAN HEADER ===== */
     .dash-marquee {
       width: 100%;
       overflow: hidden;
@@ -460,39 +390,12 @@
       display: inline-block;
       padding-right: 70px;
     }
-    @keyframes iconBorderBlink {
-      0%, 100% {
-        border-color: var(--input-border);
-        box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent), 0 4px 8px rgba(0,0,0,.06);
-        filter: brightness(1);
-      }
-      45% {
-        border-color: color-mix(in srgb, var(--primary) 70%, white);
-        box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent), 0 0 16px color-mix(in srgb, var(--primary) 62%, transparent), 0 4px 10px rgba(0,0,0,.08);
-        filter: brightness(1.16);
-      }
-      60% {
-        border-color: var(--input-border);
-        box-shadow: 0 0 0 0 transparent, 0 4px 8px rgba(0,0,0,.06);
-        filter: brightness(1);
-      }
-    }
-    @keyframes mainBorderBlink {
-      0%, 100% {
-        border-color: color-mix(in srgb, var(--primary) 60%, transparent);
-        box-shadow: 0 8px 20px rgba(0,0,0,.08), 0 0 0 0 transparent;
-      }
-      50% {
-        border-color: color-mix(in srgb, var(--primary) 95%, white);
-        box-shadow: 0 8px 20px rgba(0,0,0,.08), 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent);
-      }
-    }
     @keyframes wistaraMarquee {
       from { transform: translateX(100%); }
       to { transform: translateX(-100%); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .menu-icon, .glass-panel:first-child, .dash-marquee-track { animation: none !important; }
+      .dash-marquee-track { animation: none !important; }
     }
 
 </style>
@@ -850,6 +753,7 @@
           <div class="box-3d" style="text-align: left; padding: 16px; margin: 0; background: var(--input-bg); border-color: var(--input-border);">
             <label style="font-size: 0.82rem; font-weight: 900; color: var(--primary); margin-bottom: 10px;"><i class="ph-fill ph-palette"></i> 30 PILIHAN TEMA APLIKASI</label>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; max-height: 250px; overflow-y: auto;">
+              <button type="button" class="theme-btn" style="background: rgba(26,30,39,0.95); color: #f59e0b; border: 2px solid #f59e0b;" onclick="setTheme('amber-gold')">AMBER GOLD</button>
               <button type="button" class="theme-btn" style="background: rgba(255,255,255,0.9); color: #1d4ed8; border: 2px solid #1d4ed8;" onclick="setTheme('light')">PROFESIONAL</button>
               <button type="button" class="theme-btn" style="background: rgba(10,10,10,0.9); color: #dc2626; border: 2px solid #dc2626;" onclick="setTheme('dark')">RED DARK</button>
               <button type="button" class="theme-btn" style="background: rgba(28,25,23,0.9); color: #22c55e; border: 2px solid #22c55e;" onclick="setTheme('forest')">FOREST GREEN</button>
@@ -2358,8 +2262,9 @@ function muatKeuangan(){
     document.getElementById('edit-nomor').addEventListener('input', function() { formatNomorHP(this); });
 
     function muatProfilToko() {
-      let nm = localStorage.getItem('wistara_nama') || "WISTARA-STORE", ds = localStorage.getItem('wistara_desc') || "SISTEM KASIR DIGITAL", ft = localStorage.getItem('wistara_foto');
-      document.getElementById('dash-toko-nama').innerText = nm; document.getElementById('dash-toko-desc').innerText = ds;
+      let nm = localStorage.getItem('wistara_nama') || "WISTARA-STORE", ds = localStorage.getItem('wistara_desc') || "SISTEM KASIR DIGITAL BUAT PRIBADI BUKAN UNTUK PUBLIK", ft = localStorage.getItem('wistara_foto');
+      document.getElementById('dash-toko-nama').innerText = nm;
+      document.getElementById('dash-toko-desc').innerHTML = '<div class="dash-marquee-track"><span>' + escapeHTML(ds) + '</span><span>' + escapeHTML(ds) + '</span></div>';
       document.getElementById('nota-toko-nama').innerHTML = `<i class="ph-fill ph-receipt"></i> ` + nm; document.getElementById('nota-toko-desc').innerText = ds;
       document.getElementById('profile-name-display').innerText = nm; document.getElementById('profile-desc-display').innerText = ds;
       document.getElementById('input-profile-name').value = nm; document.getElementById('input-profile-desc').value = ds;
