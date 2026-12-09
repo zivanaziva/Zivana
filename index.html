@@ -6,8 +6,8 @@
   <title>WISTARA-STORE | FIREBASE EDITION</title>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#f59e0b">
+  <meta id="apple-status-bar-meta" name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta id="theme-color-meta" name="theme-color" content="#0d1016">
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
@@ -19,6 +19,55 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
   <script>
+    var WISTARA_STATUS_BAR_MAP = {
+      'amber-gold':    { color: '#0d1016', light: false },
+      'robot-red':     { color: '#030303', light: false },
+      'bumble-bee':    { color: '#090909', light: false },
+      'cyber-2077':    { color: '#08000d', light: false },
+      'mech-steel':    { color: '#090d12', light: false },
+      'toxic-mech':    { color: '#020702', light: false },
+      'neon-samurai':  { color: '#07070d', light: false },
+      'light':         { color: '#f8fafc', light: true  },
+      'dark':          { color: '#0a0a0a', light: false },
+      'forest':        { color: '#1c1917', light: false },
+      'coffee':        { color: '#f5f5f4', light: true  },
+      'monochrome':    { color: '#ffffff', light: true  },
+      'lavender':      { color: '#faf5ff', light: true  },
+      'pastel-pink':   { color: '#fdf2f8', light: true  },
+      'ocean-dark':    { color: '#0f172a', light: false },
+      'cyber':         { color: '#050b14', light: false },
+      'neon':          { color: '#0f0518', light: false },
+      'sunset':        { color: '#1a1005', light: false },
+      'dynamic':       { color: '#fefce8', light: true  },
+      'grad-ocean':    { color: '#0f172a', light: false },
+      'grad-twilight': { color: '#2e1065', light: false },
+      'grad-emerald':  { color: '#064e3b', light: false },
+      'grad-peach':    { color: '#fff1f2', light: true  },
+      'grad-midnight': { color: '#020617', light: false },
+      'grad-gold':     { color: '#171717', light: false },
+      'grad-aurora':   { color: '#022c22', light: false },
+      'grad-fire':     { color: '#450a0a', light: false },
+      'grad-berry':    { color: '#4c0519', light: false },
+      'grad-sky':      { color: '#f0f9ff', light: true  },
+      'grad-dusk':     { color: '#7c2d12', light: false },
+      'grad-mint':     { color: '#f0fdf4', light: true  }
+    };
+
+    function syncStatusBarColor(themeName) {
+      var info = WISTARA_STATUS_BAR_MAP[themeName];
+      var color = info ? info.color : '';
+      if (!color && window.getComputedStyle) {
+        color = getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim();
+      }
+      if (!color) color = '#0d1016';
+
+      var metaTheme = document.getElementById('theme-color-meta') || document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', color);
+
+      var metaApple = document.getElementById('apple-status-bar-meta') || document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaApple) metaApple.setAttribute('content', (info && info.light) ? 'default' : 'black-translucent');
+    }
+
     if (localStorage.getItem('wistara_theme_rev') !== 'amber-v1') {
       localStorage.setItem('wistara_theme', 'amber-gold');
       localStorage.setItem('wistara_opacity', '0.88');
@@ -28,6 +77,7 @@
     var savedOpacity = localStorage.getItem('wistara_opacity') || '0.88';
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.style.setProperty('--panel-opacity', savedOpacity);
+    syncStatusBarColor(savedTheme);
   </script>
 
   <style>
@@ -351,6 +401,56 @@
     .menu-item:active .menu-icon {
       transform: scale(.93);
       filter: brightness(.94);
+    }
+
+    /* ===== PERBAIKAN KONTRAS IKON & PANEL UNTUK SEMUA TEMA TERANG ===== */
+    :root[data-theme="light"] .glass-panel, :root[data-theme="light"] .card,
+    :root[data-theme="coffee"] .glass-panel, :root[data-theme="coffee"] .card,
+    :root[data-theme="monochrome"] .glass-panel, :root[data-theme="monochrome"] .card,
+    :root[data-theme="lavender"] .glass-panel, :root[data-theme="lavender"] .card,
+    :root[data-theme="pastel-pink"] .glass-panel, :root[data-theme="pastel-pink"] .card,
+    :root[data-theme="dynamic"] .glass-panel, :root[data-theme="dynamic"] .card,
+    :root[data-theme="grad-peach"] .glass-panel, :root[data-theme="grad-peach"] .card,
+    :root[data-theme="grad-sky"] .glass-panel, :root[data-theme="grad-sky"] .card,
+    :root[data-theme="grad-mint"] .glass-panel, :root[data-theme="grad-mint"] .card {
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08),
+                  0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent) !important;
+    }
+    :root[data-theme="light"] .menu-icon,
+    :root[data-theme="coffee"] .menu-icon,
+    :root[data-theme="monochrome"] .menu-icon,
+    :root[data-theme="lavender"] .menu-icon,
+    :root[data-theme="pastel-pink"] .menu-icon,
+    :root[data-theme="dynamic"] .menu-icon,
+    :root[data-theme="grad-peach"] .menu-icon,
+    :root[data-theme="grad-sky"] .menu-icon,
+    :root[data-theme="grad-mint"] .menu-icon {
+      background: color-mix(in srgb, var(--primary) 13%, #ffffff) !important;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 48%, transparent) !important;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 14%, rgba(15, 23, 42, 0.06)),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    :root[data-theme="light"] .menu-item:hover .menu-icon,
+    :root[data-theme="light"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="coffee"] .menu-item:hover .menu-icon,
+    :root[data-theme="coffee"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="monochrome"] .menu-item:hover .menu-icon,
+    :root[data-theme="monochrome"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="lavender"] .menu-item:hover .menu-icon,
+    :root[data-theme="lavender"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="pastel-pink"] .menu-item:hover .menu-icon,
+    :root[data-theme="pastel-pink"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="dynamic"] .menu-item:hover .menu-icon,
+    :root[data-theme="dynamic"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="grad-peach"] .menu-item:hover .menu-icon,
+    :root[data-theme="grad-peach"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="grad-sky"] .menu-item:hover .menu-icon,
+    :root[data-theme="grad-sky"] .menu-item:focus-visible .menu-icon,
+    :root[data-theme="grad-mint"] .menu-item:hover .menu-icon,
+    :root[data-theme="grad-mint"] .menu-item:focus-visible .menu-icon {
+      background: color-mix(in srgb, var(--primary) 20%, #ffffff) !important;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 24%, rgba(15, 23, 42, 0.08)) !important;
+      filter: none;
     }
     .menu-text {
       display: block;
@@ -1136,7 +1236,7 @@
     function formatUangK(el) { let val = el.value.toLowerCase(); if (val.includes('k')) { let num = parseFloat(val.replace('k', '')); if (!isNaN(num)) el.value = num * 1000; } }
     function tutupModal(id) { document.getElementById(id).style.display = 'none'; }
 
-    function setTheme(themeName) { document.documentElement.setAttribute('data-theme', themeName); localStorage.setItem('wistara_theme', themeName); }
+    function setTheme(themeName) { document.documentElement.setAttribute('data-theme', themeName); localStorage.setItem('wistara_theme', themeName); syncStatusBarColor(themeName); }
     function setOpacity(val) { document.documentElement.style.setProperty('--panel-opacity', val); localStorage.setItem('wistara_opacity', val); }
 
     // Kontrol tampilan submenu TRX Online: hanya satu tampilan yang aktif.
