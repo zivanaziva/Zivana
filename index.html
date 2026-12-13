@@ -995,8 +995,9 @@
           <div id="textNota"></div>
         </div>
       </div>
+      <div id="status-nota-foto" style="display:none; padding: 10px 14px; font-size: 0.78rem; font-weight: 800; text-align: center; color: var(--color-success); background: rgba(16, 185, 129, 0.1); border-top: 1px solid var(--input-border);"></div>
       <div class="modal-btns" style="padding: 14px; margin-top: 0; border-top: 2px solid var(--input-border); background: var(--input-bg);">
-        <button type="button" class="btn-wa" onclick="kirimKeWA()"><i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> BAGIKAN FOTO</button>
+        <button type="button" id="btn-kirim-nota-foto" class="btn-wa" onclick="kirimKeWA()"><i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> KIRIM KE WA</button>
         <button type="button" class="btn-close" onclick="tutupModal('modalNota')">TUTUP</button>
       </div>
     </div>
@@ -1092,7 +1093,7 @@
       <p style="color: var(--text-main); font-size: 0.88rem; margin-bottom: 22px; font-weight: 700;">Pilih format nota untuk pelanggan:</p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" class="btn" style="background: linear-gradient(135deg, var(--color-success), #047857);" onclick="kirimWaTeksSukses()"><i class="ph-fill ph-whatsapp-logo" style="font-size:1.3rem;"></i> KIRIM NOTA TEKS</button>
-        <button type="button" class="btn" style="background: var(--input-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="bukaNotaGambarSukses()"><i class="ph-fill ph-receipt"></i> BUKA NOTA GAMBAR</button>
+        <button type="button" class="btn" style="background: var(--input-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="bukaNotaGambarSukses()"><i class="ph-fill ph-image"></i> KIRIM NOTA GAMBAR</button>
         <button type="button" class="btn-close" style="width: 100%; margin-top: 5px;" onclick="tutupModal('modalSuksesTrx')">TUTUP</button>
       </div>
     </div>
@@ -1109,7 +1110,7 @@
           <i class="ph-fill ph-whatsapp-logo" style="font-size:1.3rem;"></i> KIRIM NOTA BAYAR BON
         </button>
         <button type="button" class="btn" style="background:var(--input-bg); color:var(--primary); border:2px solid var(--input-border); box-shadow:none;" onclick="bukaNotaGambarBayarBon()">
-          <i class="ph-fill ph-receipt"></i> BUKA NOTA BAYAR BON
+          <i class="ph-fill ph-image"></i> KIRIM NOTA GAMBAR BAYAR BON
         </button>
         <button type="button" class="btn-close" style="width:100%; margin-top:5px;" onclick="tutupModal('modalSuksesBayarBon')">TUTUP</button>
       </div>
@@ -2241,7 +2242,25 @@ function muatKeuangan(){
     function renderKurvaBulanIni() { renderKurvaUsaha(dataCacheKeseluruhan); }
 
     var tempNotaLamaText = ""; 
+    function resetStatusNotaFoto() {
+      let statusEl = document.getElementById('status-nota-foto');
+      if (statusEl) {
+        statusEl.style.display = 'none';
+        statusEl.innerHTML = '';
+      }
+      let btn = document.getElementById('btn-kirim-nota-foto') || document.querySelector('#modalNota .btn-wa');
+      if (btn) {
+        btn.innerHTML = '<i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> KIRIM KE WA';
+        btn.disabled = false;
+        btn.onclick = function() { kirimKeWA(); };
+      }
+    }
+
     function bukaNotaLama(tgl, jam, nama, nomor, code, kuota, harga) { 
+      resetStatusNotaFoto();
+      let nmToko = localStorage.getItem('wistara_nama') || 'WISTARA-STORE';
+      document.getElementById('nota-toko-nama').innerHTML = `<i class="ph-fill ph-receipt"></i> ${escapeHTML(nmToko)}`;
+      document.getElementById('nota-toko-desc').textContent = 'BUKTI TRANSAKSI DIGITAL';
       var teksNota = "```\n✨ SALINAN TRANSAKSI ✨\n📅 " + tgl + " | " + jam + "\n──────────────────\n👤 NAMA      : " + nama + "\n📱 NOMOR     : " + nomor + "\n🏷️ CODE      : " + code + "\n📦 KUOTA     : " + kuota + "\n💰 HARGA     : Rp " + Number(harga).toLocaleString('id-ID') + "```\n\n──────────────────\n✅ `SILAHKAN DI CEK`"; 
       tempNotaLamaText = teksNota; 
       document.getElementById('textNota').innerHTML = formatNotaToHTML(teksNota); 
@@ -2270,20 +2289,36 @@ function muatKeuangan(){
     }
 
     function bukaNotaGambarSukses() {
+      if (!tempNotaGambar || !tempNotaGambar.trim()) {
+        alert("❌ Nota gambar belum tersedia!");
+        return;
+      }
       tutupModal('modalSuksesTrx');
-      document.getElementById('nota-toko-nama').innerHTML = '<i class="ph-fill ph-receipt"></i> WISTARA-STORE';
+      resetStatusNotaFoto();
+      let nmToko = localStorage.getItem('wistara_nama') || 'WISTARA-STORE';
+      document.getElementById('nota-toko-nama').innerHTML = `<i class="ph-fill ph-receipt"></i> ${escapeHTML(nmToko)}`;
       document.getElementById('nota-toko-desc').textContent = 'BUKTI TRANSAKSI DIGITAL';
       document.getElementById('textNota').innerHTML = formatNotaToHTML(tempNotaGambar);
       document.getElementById('modalNota').style.display = 'flex';
+      // Langsung proses & kirim ke pelanggan tanpa perlu klik tombol kedua
+      kirimKeWA(true);
     }
 
     // ===== NOTA KHUSUS BAYAR BON =====
     function bukaNotaGambarBayarBon() {
+      if (!tempNotaBayarBonGambar || !tempNotaBayarBonGambar.trim()) {
+        alert("❌ Nota pembayaran bon belum tersedia!");
+        return;
+      }
       tutupModal('modalSuksesBayarBon');
-      document.getElementById('nota-toko-nama').innerHTML = '<i class="ph-fill ph-hand-coins"></i> WISTARA-STORE';
+      resetStatusNotaFoto();
+      let nmToko = localStorage.getItem('wistara_nama') || 'WISTARA-STORE';
+      document.getElementById('nota-toko-nama').innerHTML = `<i class="ph-fill ph-hand-coins"></i> ${escapeHTML(nmToko)}`;
       document.getElementById('nota-toko-desc').textContent = 'BUKTI PEMBAYARAN BON';
       document.getElementById('textNota').innerHTML = formatNotaToHTML(tempNotaBayarBonGambar);
       document.getElementById('modalNota').style.display = 'flex';
+      // Langsung proses & kirim ke pelanggan tanpa perlu klik tombol kedua
+      kirimKeWA(true);
     }
 
     function kirimWaTeksBayarBon() {
@@ -2331,22 +2366,99 @@ function muatKeuangan(){
     }
 
     
-    function kirimKeWA() {
-      let btn = document.querySelector('.btn-wa'); let txt = btn.innerHTML; 
-      btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> MEMBUAT FOTO...'; btn.disabled = true;
-      html2canvas(document.getElementById('capture-wrapper'), { backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--panel-bg'), scale: 3 }).then(canvas => {
-        canvas.toBlob(blob => {
-          let f = new File([blob], 'Nota.png', { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [f] })) { 
-             navigator.share({ title: 'Nota', files: [f] }).then(() => { btn.innerHTML = txt; btn.disabled = false; }).catch(() => dlFoto(canvas, btn, txt)); 
-          } else { dlFoto(canvas, btn, txt); }
-        });
+    function kirimKeWA(autoClose = false) {
+      let btn = document.getElementById('btn-kirim-nota-foto') || document.querySelector('#modalNota .btn-wa');
+      let txtAsli = '<i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> KIRIM KE WA';
+      if (btn) {
+        btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> MENGIRIM...';
+        btn.disabled = true;
+      }
+
+      let bgSolid = getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim() || '#0d1016';
+      let targetEl = document.getElementById('capture-wrapper');
+
+      html2canvas(targetEl, {
+        backgroundColor: bgSolid,
+        scale: 3,
+        useCORS: true,
+        logging: false
+      }).then(canvas => {
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            if (btn) { btn.innerHTML = txtAsli; btn.disabled = false; }
+            alert("Gagal membuat gambar nota.");
+            return;
+          }
+
+          let fileName = `Nota_Wistara_${Date.now()}.png`;
+          let fileNota = new File([blob], fileName, { type: 'image/png' });
+
+          // Jalur utama: langsung buka menu bagikan WhatsApp dengan file gambar terlampir
+          if (navigator.canShare && navigator.canShare({ files: [fileNota] })) {
+            try {
+              await navigator.share({
+                title: 'Nota Transaksi',
+                files: [fileNota]
+              });
+              if (btn) { btn.innerHTML = txtAsli; btn.disabled = false; }
+              if (autoClose) tutupModal('modalNota');
+            } catch (err) {
+              if (btn) { btn.innerHTML = txtAsli; btn.disabled = false; }
+              // Jika batal pilih kontak (AbortError), biarkan modal tetap rapi agar bisa diklik ulang
+              if (err && err.name !== 'AbortError') {
+                dlFoto(canvas, blob, btn);
+              }
+            }
+          } else {
+            // Jalur cadangan jika WebView/browser tidak mendukung share file langsung
+            dlFoto(canvas, blob, btn);
+          }
+        }, 'image/png');
+      }).catch(err => {
+        if (btn) { btn.innerHTML = txtAsli; btn.disabled = false; }
+        alert("Gagal memproses gambar nota: " + err.message);
       });
     }
-    function dlFoto(c, b, t) { 
-      let dataUrl = c.toDataURL('image/png');
-      document.getElementById('area-nota-foto').innerHTML = `<img src="${dataUrl}" style="width:100%; border-radius:16px;"><p style="font-size:0.8rem; color:var(--color-warning); text-align:center; margin-top:15px;">TEKAN & TAHAN GAMBAR LALU SIMPAN.</p>`;
-      b.innerHTML = '<i class="ph-fill ph-check-circle"></i> SIAP'; b.disabled = true;
+
+    async function dlFoto(canvas, blob, btn) {
+      let dataUrl = canvas.toDataURL('image/png');
+      let fileName = `Nota_Wistara_${Date.now()}.png`;
+
+      // Otomatis download ke galeri tanpa perlu tekan & tahan gambar
+      let link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Otomatis salin gambar ke clipboard agar tinggal tempel (Paste) di WhatsApp
+      let tersalin = false;
+      try {
+        if (navigator.clipboard && window.ClipboardItem && blob) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          tersalin = true;
+        }
+      } catch (e) {}
+
+      let statusEl = document.getElementById('status-nota-foto');
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = tersalin
+          ? '✅ Nota otomatis tersimpan & disalin! Membuka WhatsApp (tinggal tempel/paste)...'
+          : '✅ Nota otomatis tersimpan ke galeri! Membuka WhatsApp...';
+      }
+
+      if (btn) {
+        btn.innerHTML = '<i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> BUKA WHATSAPP';
+        btn.disabled = false;
+        btn.onclick = function() { window.location.href = 'https://wa.me/'; };
+      }
+
+      // Langsung buka WhatsApp seperti nota teks
+      setTimeout(() => {
+        window.location.href = 'https://wa.me/';
+      }, 500);
     }
 
     function formatNomorHP(el) {
