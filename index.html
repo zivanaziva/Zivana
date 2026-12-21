@@ -2241,8 +2241,14 @@ function muatKeuangan(){
     }
     function renderKurvaBulanIni() { renderKurvaUsaha(dataCacheKeseluruhan); }
 
-    var tempNotaLamaText = ""; 
+    var tempNotaLamaText = "";
+    // Gambar nota disiapkan lebih dulu agar tombol berbagi tetap mendapat sentuhan pengguna.
+    var fileNotaSiapDibagikan = null;
+    var prosesSiapkanNota = 0;
+
     function resetStatusNotaFoto() {
+      fileNotaSiapDibagikan = null;
+      prosesSiapkanNota++;
       let statusEl = document.getElementById('status-nota-foto');
       if (statusEl) {
         statusEl.style.display = 'none';
@@ -2300,7 +2306,7 @@ function muatKeuangan(){
       document.getElementById('nota-toko-desc').textContent = 'BUKTI TRANSAKSI DIGITAL';
       document.getElementById('textNota').innerHTML = formatNotaToHTML(tempNotaGambar);
       document.getElementById('modalNota').style.display = 'flex';
-      // Tampilkan pratinjau terlebih dahulu. Pengguna menekan KIRIM KE WA untuk membuka menu berbagi Android.
+      siapkanGambarNota();
     }
 
     // ===== NOTA KHUSUS BAYAR BON =====
@@ -2316,7 +2322,7 @@ function muatKeuangan(){
       document.getElementById('nota-toko-desc').textContent = 'BUKTI PEMBAYARAN BON';
       document.getElementById('textNota').innerHTML = formatNotaToHTML(tempNotaBayarBonGambar);
       document.getElementById('modalNota').style.display = 'flex';
-      // Tampilkan pratinjau terlebih dahulu. Pengguna menekan KIRIM KE WA untuk membuka menu berbagi Android.
+      siapkanGambarNota();
     }
 
     function kirimWaTeksBayarBon() {
@@ -2364,26 +2370,20 @@ function muatKeuangan(){
     }
 
     
-    async function kirimKeWA() {
+    async function siapkanGambarNota() {
       const btn = document.getElementById('btn-kirim-nota-foto');
-      const txtAsli = '<i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> KIRIM KE WA';
       const targetEl = document.getElementById('capture-wrapper');
-
-      if (!targetEl) {
-        alert('Bagian nota tidak ditemukan.');
-        return;
-      }
-      if (!navigator.share || !navigator.canShare) {
-        alert('Browser ini belum mendukung berbagi gambar langsung. Buka WISTARA-STORE melalui Chrome Android versi terbaru, lalu coba lagi.');
-        return;
-      }
+      const nomorProses = ++prosesSiapkanNota;
+      fileNotaSiapDibagikan = null;
 
       if (btn) {
-        btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> MENYIAPKAN GAMBAR...';
         btn.disabled = true;
+        btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> MENYIAPKAN GAMBAR...';
+        btn.onclick = function() { kirimKeWA(); };
       }
 
       try {
+        if (!targetEl) throw new Error('Bagian nota tidak ditemukan.');
         const bgSolid = getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim() || '#0d1016';
         const canvas = await html2canvas(targetEl, {
           backgroundColor: bgSolid,
@@ -2391,31 +2391,52 @@ function muatKeuangan(){
           useCORS: true,
           logging: false
         });
-
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Gagal membuat gambar nota.');
+        if (nomorProses !== prosesSiapkanNota) return;
 
         const fileNota = new File([blob], `Nota_Wistara_${Date.now()}.png`, { type: 'image/png' });
-        if (!navigator.canShare({ files: [fileNota] })) {
-          throw new Error('Browser tidak mendukung berbagi file gambar. Gunakan Chrome Android versi terbaru.');
+        if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [fileNota] })) {
+          throw new Error('Browser belum mendukung berbagi gambar. Coba buka WISTARA-STORE melalui Chrome Android terbaru.');
         }
 
-        // Menu berbagi Android akan menampilkan aplikasi tujuan. Pilih WhatsApp,
-        // kemudian pilih sendiri kontak atau grup penerima dan tekan Kirim.
-        await navigator.share({
+        fileNotaSiapDibagikan = fileNota;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ph-fill ph-whatsapp-logo" style="font-size:1.2rem;"></i> KIRIM KE WA';
+          btn.onclick = function() { kirimKeWA(); };
+        }
+      } catch (err) {
+        if (nomorProses !== prosesSiapkanNota) return;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ph-fill ph-image"></i> SIAPKAN ULANG GAMBAR';
+          btn.onclick = function() { siapkanGambarNota(); };
+        }
+        alert(err.message || 'Gagal menyiapkan gambar nota.');
+      }
+    }
+
+    // Dipanggil langsung saat tombol ditekan; jangan menambahkan await sebelum navigator.share().
+    function kirimKeWA() {
+      if (!fileNotaSiapDibagikan) {
+        alert('Gambar nota masih disiapkan. Tunggu sampai tombol KIRIM KE WA aktif.');
+        return;
+      }
+      const fileUntukDibagikan = fileNotaSiapDibagikan;
+      try {
+        const hasilShare = navigator.share({
           title: 'Nota WISTARA-STORE',
           text: 'Nota transaksi WISTARA-STORE',
-          files: [fileNota]
+          files: [fileUntukDibagikan]
         });
+        if (hasilShare && typeof hasilShare.catch === 'function') {
+          hasilShare.catch(err => {
+            if (err && err.name !== 'AbortError') alert(err.message || 'Gagal membuka menu berbagi gambar.');
+          });
+        }
       } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          alert(err.message || 'Gagal membuka menu berbagi gambar.');
-        }
-      } finally {
-        if (btn) {
-          btn.innerHTML = txtAsli;
-          btn.disabled = false;
-        }
+        if (err && err.name !== 'AbortError') alert(err.message || 'Gagal membuka menu berbagi gambar.');
       }
     }
 
