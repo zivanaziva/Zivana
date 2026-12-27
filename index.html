@@ -21,6 +21,7 @@
   <script>
     var WISTARA_STATUS_BAR_MAP = {
       'amber-gold':    { color: '#0d1016', light: false },
+      'pill-cream':    { color: '#f6efe3', light: true },
       'robot-red':     { color: '#030303', light: false },
       'bumble-bee':    { color: '#090909', light: false },
       'cyber-2077':    { color: '#08000d', light: false },
@@ -68,12 +69,12 @@
       if (metaApple) metaApple.setAttribute('content', (info && info.light) ? 'default' : 'black-translucent');
     }
 
-    if (localStorage.getItem('wistara_theme_rev') !== 'amber-v1') {
-      localStorage.setItem('wistara_theme', 'amber-gold');
+    if (localStorage.getItem('wistara_theme_rev') !== 'pill-v2') {
+      localStorage.setItem('wistara_theme', 'pill-cream');
       localStorage.setItem('wistara_opacity', '0.88');
-      localStorage.setItem('wistara_theme_rev', 'amber-v1');
+      localStorage.setItem('wistara_theme_rev', 'pill-v2');
     }
-    var savedTheme = localStorage.getItem('wistara_theme') || 'amber-gold';
+    var savedTheme = localStorage.getItem('wistara_theme') || 'pill-cream';
     var savedOpacity = localStorage.getItem('wistara_opacity') || '0.88';
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.style.setProperty('--panel-opacity', savedOpacity);
@@ -498,7 +499,543 @@
       .dash-marquee-track { animation: none !important; }
     }
 
+
+
+    /* TEMA PILL CREAM — tampilan lembut dengan sudut kapsul */
+    :root[data-theme="pill-cream"] {
+      --bg-image: radial-gradient(circle at 12% 8%, #fff8e8 0%, transparent 42%),
+                  linear-gradient(145deg, #f6efe3 0%, #eee2d0 55%, #e8d9c5 100%);
+      --bg-color:#f6efe3;
+      --panel-bg:rgba(255,250,242,var(--panel-opacity));
+      --panel-border:1px solid rgba(181,145,102,.28);
+      --text-main:#493b2d; --text-muted:#927e68;
+      --primary:#a87945; --primary-dark:#805b35;
+      --primary-grad:linear-gradient(135deg,#c69a67,#9c7045);
+      --input-bg:rgba(255,255,255,.78); --input-border:#d9c4a8;
+      --nav-bg:rgba(255,250,242,.96); --menu-icon-bg:rgba(198,154,103,.13);
+      --table-header:rgba(198,154,103,.16); --table-border:#c69a67;
+      --color-success:#39845b; --color-warning:#bd8134; --color-danger:#c65c52; --color-blue:#648eaa;
+    }
+    :root[data-theme="pill-cream"] body { color:var(--text-main); }
+    :root[data-theme="pill-cream"] .glass-panel,
+    :root[data-theme="pill-cream"] .card,
+    :root[data-theme="pill-cream"] .box-3d {
+      border-radius:28px !important;
+      box-shadow:0 10px 28px rgba(105,78,48,.09), inset 0 1px 0 rgba(255,255,255,.7) !important;
+    }
+    :root[data-theme="pill-cream"] .menu-icon { border-radius:22px; border-width:1px; }
+    :root[data-theme="pill-cream"] .btn,
+    :root[data-theme="pill-cream"] .theme-btn,
+    :root[data-theme="pill-cream"] .keuangan-menu { border-radius:999px !important; }
+    :root[data-theme="pill-cream"] .input-group input,
+    :root[data-theme="pill-cream"] .input-group select,
+    :root[data-theme="pill-cream"] .input-profil { border-radius:999px !important; }
+    :root[data-theme="pill-cream"] .bottom-nav {
+      left:12px; width:calc(100% - 24px); bottom:10px;
+      border:1px solid rgba(181,145,102,.28); border-radius:999px;
+      padding:10px 8px 12px; box-shadow:0 10px 30px rgba(105,78,48,.16);
+    }
+    :root[data-theme="pill-cream"] .nav-item i { font-size:1.35rem; }
+    :root[data-theme="pill-cream"] .table-responsive { border-radius:20px; }
+    :root[data-theme="pill-cream"] .badge-sukses { border-radius:999px; }
+
+
+    /* ===== WISTARA PILL DESIGN SYSTEM — GLOBAL UNTUK SEMUA TEMA =====
+       Struktur, radius, outline, dan offset-shadow konsisten.
+       Warna otomatis mengambil kontras dari warna teks + warna aksen tema.
+       Pilihan manual dari menu tetap dapat menimpa --pill-shadow. */
+    :root {
+      --pill-shadow: color-mix(in srgb, var(--text-main) 68%, var(--primary) 32%);
+      --pill-outline: var(--pill-shadow);
+      --pill-raised: 5px 6px 0 var(--pill-shadow);
+      --pill-raised-soft: 5px 6px 0 var(--pill-shadow),
+        0 12px 22px color-mix(in srgb, var(--pill-shadow) 13%, transparent);
+      --pill-inset: inset 0 1px 0 color-mix(in srgb, var(--text-main) 12%, transparent);
+      --pill-radius: 25px;
+      --pill-control-radius: 17px;
+    }
+
+    /* Seluruh panel, kartu, wadah fitur, dan konten popup */
+    .glass-panel, .card, .box-3d, .table-responsive,
+    .modal-box, .keuangan-list-item, .keuangan-balance,
+    .keuangan-doc, .keu-bukti-preview, .api-grid-btn,
+    .keuangan-menu, .keuangan-balance-grid > div,
+    .section .panel, .section .content-card {
+      border: 2px solid var(--pill-outline) !important;
+      border-radius: var(--pill-radius) !important;
+      box-shadow: var(--pill-raised-soft), var(--pill-inset) !important;
+      background-clip: padding-box;
+    }
+
+    /* Header section dan heading tetap satu keluarga visual */
+    .card-title {
+      border-bottom: 2px solid var(--pill-outline) !important;
+      color: var(--primary) !important;
+      padding-bottom: 11px;
+    }
+
+    /* Tombol utama, sekunder, tombol kecil, pilihan tema, dan aksi tabel */
+    button, .btn, .btn-close, .theme-btn, .keuangan-menu,
+    .api-grid-btn, .bon-actions button, [role="button"] {
+      border: 2px solid var(--pill-outline) !important;
+      border-radius: 999px !important;
+      box-shadow: 4px 5px 0 var(--pill-shadow) !important;
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+    }
+    button:active, .btn:active, .btn-close:active, .theme-btn:active,
+    .keuangan-menu:active, .api-grid-btn:active, [role="button"]:active {
+      transform: translate(2px, 3px) !important;
+      box-shadow: 1px 2px 0 var(--pill-shadow) !important;
+    }
+    button:disabled, .btn:disabled {
+      opacity: .65;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--pill-shadow) 50%, transparent) !important;
+    }
+
+    /* Ikon dashboard dan ikon aksi: kotak rounded dengan outline + shadow 3D */
+    .menu-icon, .keuangan-menu i.icon-tile, .icon-tile,
+    .menu-item .menu-icon {
+      width: 58px !important;
+      height: 58px !important;
+      min-width: 58px;
+      min-height: 58px;
+      border: 2px solid var(--pill-shadow) !important;
+      border-radius: 19px !important;
+      background: color-mix(in srgb, var(--primary) 15%, var(--panel-bg)) !important;
+      color: var(--primary) !important;
+      box-shadow: 3px 4px 0 var(--pill-shadow), var(--pill-inset) !important;
+    }
+    .menu-icon i, .menu-icon svg, .menu-icon .ph {
+      color: var(--primary) !important;
+    }
+    .menu-item:active .menu-icon {
+      transform: translate(2px, 3px) scale(.97) !important;
+      box-shadow: 1px 1px 0 var(--pill-shadow) !important;
+    }
+
+    /* Semua jenis input, dropdown, pencarian, tanggal, angka, dan textarea */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select, textarea, .input-profil, .input-group input, .input-group select {
+      border: 2px solid var(--pill-shadow) !important;
+      border-radius: var(--pill-control-radius) !important;
+      background-color: var(--input-bg) !important;
+      color: var(--text-main) !important;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--pill-shadow) 88%, transparent) !important;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: var(--primary) !important;
+      box-shadow: 3px 4px 0 var(--pill-shadow),
+        0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent) !important;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: var(--primary);
+    }
+    input[type="file"] {
+      max-width: 100%;
+      color: var(--text-main);
+    }
+
+    /* Label kecil, chip, badge, status, dan pilihan filter */
+    .badge-sukses, .badge, .status-badge, .chip, .tag,
+    .table-dashboard .status, .filter-chip {
+      border-radius: 999px !important;
+    }
+
+    /* Tabel dan setiap baris data */
+    .table-responsive {
+      overflow: auto;
+    }
+    table, .table-dashboard {
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    th {
+      background: var(--table-header) !important;
+      color: var(--primary) !important;
+      border-color: var(--pill-shadow) !important;
+    }
+    td {
+      border-color: color-mix(in srgb, var(--pill-shadow) 22%, transparent) !important;
+    }
+
+    /* Navigasi bawah selalu pill, berlaku untuk semua tema */
+    .bottom-nav {
+      left: 12px !important;
+      width: calc(100% - 24px) !important;
+      bottom: 10px !important;
+      border: 2px solid var(--pill-shadow) !important;
+      border-radius: 999px !important;
+      box-shadow: 0 -2px 0 var(--pill-shadow), 0 5px 0 var(--pill-shadow),
+        0 12px 24px color-mix(in srgb, var(--pill-shadow) 12%, transparent) !important;
+      padding: 10px 8px 12px !important;
+      backdrop-filter: blur(12px);
+    }
+    .nav-item { border-radius: 999px; }
+    .nav-item i { color: var(--primary) !important; }
+    .nav-item.active {
+      color: var(--primary) !important;
+      background: color-mix(in srgb, var(--primary) 12%, var(--nav-bg));
+      border-radius: 999px;
+    }
+
+    /* Dialog, overlay, panel aksi, dan konten modal */
+    .modal-box {
+      border-width: 2px !important;
+      border-radius: 27px !important;
+      box-shadow: 6px 7px 0 var(--pill-shadow), 0 22px 45px rgba(0,0,0,.22) !important;
+    }
+    .modal-btns { gap: 12px; }
+    .modal-btns > * { flex: 1 1 0; min-width: 0; }
+
+    /* Kontrol tema dan pengaturan tampilan juga mengikuti desain yang sama */
+    .theme-btn { min-height: 42px; }
+    .keuangan-menu, .api-grid-btn {
+      border-radius: 20px !important;
+      box-shadow: 4px 5px 0 var(--pill-shadow) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+
 </style>
+
+<style id="wistara-pill-universal-final">
+/* ==========================================================
+   WISTARA PILL — FINAL GLOBAL LAYER
+   Bentuk konsisten untuk semua tema dan semua submenu.
+   Warna bayangan/outline otomatis mengikuti kontras tema.
+   ========================================================== */
+:root {
+  --pill-auto-shadow: color-mix(in srgb, var(--text-main, #252525) 72%, var(--primary, #b8894f) 28%);
+  --pill-shadow: var(--pill-auto-shadow);
+  --pill-outline: var(--pill-auto-shadow);
+  --pill-depth: 5px 6px 0 var(--pill-auto-shadow);
+  --pill-radius: 24px;
+  --pill-control-radius: 16px;
+}
+
+/* Semua kartu dan panel konten */
+.glass-panel,
+.card,
+.box-3d,
+.modal-box,
+.table-responsive,
+.keuangan-balance,
+.keuangan-doc,
+.keuangan-list-item,
+.keu-bukti-preview,
+.api-grid-btn,
+#panel-form-keuangan,
+#panel-form-keuangan .box-3d,
+#tab-input .box-3d,
+#tab-stok .box-3d,
+#tab-bon .box-3d,
+#tab-bayar .box-3d,
+#tab-server .box-3d,
+#tab-tabungan .box-3d,
+#tab-statistik .box-3d,
+#tab-investasi .box-3d,
+#tab-kreditur .box-3d {
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: var(--pill-radius) !important;
+  box-shadow: var(--pill-depth) !important;
+}
+
+/* Menu dashboard: tile ikon dan bayangan PILL */
+.menu-grid .menu-item {
+  border-radius: 20px !important;
+}
+.menu-grid .menu-item .menu-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 19px !important;
+  background: color-mix(in srgb, var(--primary, #b8894f) 14%, var(--panel-bg, #fff)) !important;
+  color: var(--primary) !important;
+  box-shadow: 4px 5px 0 var(--pill-shadow) !important;
+}
+.menu-grid .menu-item .menu-icon i,
+.menu-grid .menu-item .menu-icon svg {
+  color: var(--primary) !important;
+}
+.menu-grid .menu-item:active .menu-icon {
+  transform: translate(2px, 3px) !important;
+  box-shadow: 1px 2px 0 var(--pill-shadow) !important;
+}
+
+/* Semua tombol termasuk tombol transaksi, uang masuk/keluar, simpan, batal,
+   tombol dalam submenu, tombol aksi tabel, serta tombol navigasi */
+button,
+.btn,
+.theme-btn,
+.keuangan-menu,
+.api-grid-btn,
+.bon-actions button,
+.modal-btns button,
+button[type="submit"],
+button[type="button"],
+[role="button"] {
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 999px !important;
+  box-shadow: 4px 5px 0 var(--pill-shadow) !important;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+}
+button:active,
+.btn:active,
+.theme-btn:active,
+.keuangan-menu:active,
+.api-grid-btn:active,
+[role="button"]:active {
+  transform: translate(2px, 3px) !important;
+  box-shadow: 1px 2px 0 var(--pill-shadow) !important;
+}
+
+/* Tiga tombol menu keuangan (saldo awal, uang keluar, uang masuk) */
+.keuangan-grid {
+  gap: 13px !important;
+}
+.keuangan-grid .keuangan-menu {
+  min-height: 100px !important;
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 22px !important;
+  background: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+  box-shadow: 5px 6px 0 var(--pill-shadow) !important;
+}
+.keuangan-grid .keuangan-menu i {
+  color: var(--primary) !important;
+}
+
+/* Form di semua submenu */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea,
+.input-profil,
+.input-group input,
+.input-group select {
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: var(--pill-control-radius) !important;
+  background: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  box-shadow: 2px 3px 0 var(--pill-shadow) !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--primary) !important;
+  box-shadow: 3px 4px 0 var(--pill-shadow),
+    0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent) !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary) !important;
+}
+
+/* Header tabel, isi tabel, chip status */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+th {
+  border-color: var(--pill-outline) !important;
+}
+.badge,
+.badge-sukses,
+.status-badge,
+.chip,
+.tag,
+.filter-chip {
+  border-radius: 999px !important;
+}
+
+/* Navigasi bawah */
+.bottom-nav {
+  left: 12px !important;
+  width: calc(100% - 24px) !important;
+  bottom: 10px !important;
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 -2px 0 var(--pill-shadow), 0 5px 0 var(--pill-shadow) !important;
+}
+.bottom-nav .nav-item {
+  border-radius: 999px !important;
+}
+
+/* Popup/dialog dan elemen yang muncul dinamis */
+.modal-box {
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 26px !important;
+  box-shadow: 6px 7px 0 var(--pill-shadow) !important;
+}
+[class*="popup"],
+[class*="modal"] .box-3d {
+  border-radius: 22px !important;
+}
+
+/* Jangan pakai bayangan abu-abu/warna lama dari komponen tertentu */
+.keuangan-balance,
+.keuangan-doc,
+.keuangan-list-item,
+.api-grid-btn {
+  box-shadow: var(--pill-depth) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+
+
+<style id="wistara-interaction-and-nav-fixes">
+/* Fix range control: do not apply text-input styling to the slider. */
+input[type="range"]#opacity-slider {
+  display: block !important;
+  width: 100% !important;
+  height: 34px !important;
+  margin: 8px 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  accent-color: var(--primary) !important;
+  touch-action: pan-y;
+}
+input[type="range"]#opacity-slider::-webkit-slider-runnable-track {
+  height: 9px;
+  border: 2px solid var(--pill-outline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 22%, var(--panel-bg));
+}
+input[type="range"]#opacity-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 2px solid var(--pill-outline);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 2px 3px 0 var(--pill-shadow);
+}
+input[type="range"]#opacity-slider::-moz-range-track {
+  height: 9px;
+  border: 2px solid var(--pill-outline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 22%, var(--panel-bg));
+}
+input[type="range"]#opacity-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--pill-outline);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 2px 3px 0 var(--pill-shadow);
+}
+.pill-opacity-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.pill-opacity-control input { flex: 1; min-width: 0; }
+.pill-opacity-control output {
+  min-width: 44px;
+  color: var(--primary);
+  font-weight: 900;
+  font-size: .82rem;
+  text-align: right;
+}
+
+/* File picker buttons remain visibly clickable and are not visually flattened. */
+#tab-profil button[onclick="bukaPemilihFotoProfil()"],
+#tab-profil button[onclick="bukaPemilihBackground()"] {
+  cursor: pointer !important;
+  min-height: 44px;
+  box-shadow: 4px 5px 0 var(--pill-shadow) !important;
+  pointer-events: auto !important;
+}
+#input-profile-foto, #input-bg { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Bottom navigation: equal-width items, centered hit areas, no drifting icon.
+   Shadow belongs to the whole capsule; active item gets a precisely centered inset pill. */
+.bottom-nav {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  padding: 7px 8px !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  bottom: 10px !important;
+  border: 2px solid var(--pill-outline) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 5px 0 var(--pill-shadow), 0 10px 24px rgba(0,0,0,.10) !important;
+  overflow: visible !important;
+}
+.bottom-nav .nav-item {
+  box-sizing: border-box !important;
+  flex: 1 1 25% !important;
+  width: 25% !important;
+  min-width: 0 !important;
+  height: 58px !important;
+  margin: 0 !important;
+  padding: 5px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  line-height: 1.1 !important;
+  font-size: .68rem !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.bottom-nav .nav-item i {
+  display: block !important;
+  margin: 0 !important;
+  font-size: 1.35rem !important;
+  line-height: 1 !important;
+  transform: none !important;
+}
+.bottom-nav .nav-item.active {
+  background: color-mix(in srgb, var(--primary) 15%, var(--nav-bg)) !important;
+  color: var(--primary) !important;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 45%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+.bottom-nav .nav-item.active i { transform: none !important; }
+@media (max-width: 380px) {
+  .bottom-nav { left: 7px !important; right: 7px !important; }
+  .bottom-nav .nav-item { font-size: .62rem !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -845,7 +1382,7 @@
             <input type="text" class="input-profil" id="input-profile-desc" placeholder="Ketik Slogan / Deskripsi">
             <input type="file" id="input-profile-foto" accept="image/*" style="display: none;" onchange="previewFotoProfil(event)">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px;">
-              <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem; background: var(--panel-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="document.getElementById('input-profile-foto').click()"><i class="ph-fill ph-camera"></i> GANTI FOTO</button>
+              <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem; background: var(--panel-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="bukaPemilihFotoProfil()"><i class="ph-fill ph-camera"></i> GANTI FOTO</button>
               <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem;" onclick="simpanProfil()"><i class="ph-fill ph-floppy-disk"></i> SIMPAN</button>
             </div>
           </div>
@@ -854,6 +1391,7 @@
             <label style="font-size: 0.82rem; font-weight: 900; color: var(--primary); margin-bottom: 10px;"><i class="ph-fill ph-palette"></i> 30 PILIHAN TEMA APLIKASI</label>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; max-height: 250px; overflow-y: auto;">
               <button type="button" class="theme-btn" style="background: rgba(26,30,39,0.95); color: #f59e0b; border: 2px solid #f59e0b;" onclick="setTheme('amber-gold')">AMBER GOLD</button>
+              <button type="button" class="theme-btn" style="background:linear-gradient(135deg,#fffaf2,#eee2d0);color:#805b35;border:2px solid #c69a67;" onclick="setTheme('pill-cream')">PILL CREAM ✦</button>
               <button type="button" class="theme-btn" style="background: rgba(255,255,255,0.9); color: #1d4ed8; border: 2px solid #1d4ed8;" onclick="setTheme('light')">PROFESIONAL</button>
               <button type="button" class="theme-btn" style="background: rgba(10,10,10,0.9); color: #dc2626; border: 2px solid #dc2626;" onclick="setTheme('dark')">RED DARK</button>
               <button type="button" class="theme-btn" style="background: rgba(28,25,23,0.9); color: #22c55e; border: 2px solid #22c55e;" onclick="setTheme('forest')">FOREST GREEN</button>
@@ -887,13 +1425,13 @@
             </div>
             
             <label style="font-size: 0.82rem; font-weight: 900; color: var(--primary); margin-bottom: 8px;"><i class="ph-fill ph-sliders"></i> TRANSPARANSI PANEL</label>
-            <input type="range" id="opacity-slider" min="0" max="1" step="0.05" value="1" style="width: 100%; cursor: pointer;" oninput="setOpacity(this.value)">
-          </div>
+            <div class="pill-opacity-control"><input type="range" id="opacity-slider" min="0.35" max="1" step="0.05" value="0.88" aria-label="Transparansi panel" oninput="setOpacity(this.value)"><output id="opacity-value">88%</output></div>
+</div>
           <div class="box-3d" style="text-align: left; padding: 16px; margin: 0; background: var(--input-bg); border-color: var(--input-border);">
             <label style="font-size: 0.82rem; font-weight: 900; color: var(--primary); margin-bottom: 10px;"><i class="ph-fill ph-image"></i> GANTI WALLPAPER KUSTOM</label>
             <input type="file" id="input-bg" accept="image/*" style="display: none;" onchange="prosesGantiBackground(event)">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem; background: var(--panel-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="document.getElementById('input-bg').click()"><i class="ph-bold ph-upload-simple"></i> GALERI HP</button>
+              <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem; background: var(--panel-bg); color: var(--primary); border: 2px solid var(--input-border); box-shadow: none;" onclick="bukaPemilihBackground()"><i class="ph-bold ph-upload-simple"></i> GALERI HP</button>
               <button type="button" class="btn" style="padding: 12px; font-size: 0.8rem; background: rgba(220, 38, 38, 0.1); color: var(--color-danger); border: 2px solid var(--color-danger); box-shadow: none;" onclick="resetBackground()"><i class="ph-bold ph-trash"></i> KEMBALIKAN</button>
             </div>
           </div>
@@ -1237,10 +1775,23 @@
     function formatUangK(el) { let val = el.value.toLowerCase(); if (val.includes('k')) { let num = parseFloat(val.replace('k', '')); if (!isNaN(num)) el.value = num * 1000; } }
     function tutupModal(id) { document.getElementById(id).style.display = 'none'; }
 
-    function setTheme(themeName) { document.documentElement.setAttribute('data-theme', themeName); localStorage.setItem('wistara_theme', themeName); syncStatusBarColor(themeName); }
-    function setOpacity(val) { document.documentElement.style.setProperty('--panel-opacity', val); localStorage.setItem('wistara_opacity', val); }
-
-    // Kontrol tampilan submenu TRX Online: hanya satu tampilan yang aktif.
+    function setTheme(themeName) {
+      var root = document.documentElement;
+      root.setAttribute('data-theme', themeName);
+      root.style.removeProperty('--pill-shadow');
+      root.style.removeProperty('--pill-outline');
+      localStorage.removeItem('wistara_pill_shadow');
+      localStorage.setItem('wistara_theme', themeName);
+      syncStatusBarColor(themeName);
+    }
+    function setOpacity(val) {
+      const n = Math.max(0.35, Math.min(1, Number(val) || 0.88));
+      document.documentElement.style.setProperty('--panel-opacity', String(n));
+      localStorage.setItem('wistara_opacity', String(n));
+      const out = document.getElementById('opacity-value');
+      if (out) out.textContent = Math.round(n * 100) + '%';
+    }
+// Kontrol tampilan submenu TRX Online: hanya satu tampilan yang aktif.
     function tampilkanPanelAxie(mode) {
       const order = document.getElementById('panel-order-axie');
       const hasil = document.getElementById('hasil-trx-online');
@@ -2491,49 +3042,118 @@ function muatKeuangan(){
       document.getElementById('input-profile-name').value = nm; document.getElementById('input-profile-desc').value = ds;
       if (ft) { document.getElementById('profile-img').src = ft; document.getElementById('profile-img').style.display = 'block'; document.getElementById('profile-icon').style.display = 'none'; }
     }
-    function previewFotoProfil(e) { 
-      let f = e.target.files[0]; if(!f) return; 
-      let r = new FileReader(); 
-      r.onload = ev => { 
-        let img = new Image(); 
-        img.onload = () => { 
-          let cvs = document.createElement('canvas'), ctx = cvs.getContext('2d'), max = 300, w = img.width, h = img.height; 
-          if(w > h) { if(w > max) { h *= max/w; w = max; } } else { if(h > max) { w *= max/h; h = max; } } 
-          cvs.width = w; cvs.height = h; ctx.drawImage(img, 0, 0, w, h); 
-          tempFotoProfilBase64 = cvs.toDataURL('image/jpeg', 0.8); 
-          document.getElementById('profile-img').src = tempFotoProfilBase64; 
-          document.getElementById('profile-img').style.display = 'block'; 
-          document.getElementById('profile-icon').style.display = 'none'; 
-        }; 
-        img.src = ev.target.result; 
-      }; 
-      r.readAsDataURL(f); 
+
+    // Pemilih foto profil: buka galeri secara langsung dari interaksi tombol.
+    function bukaPemilihFotoProfil() {
+      const input = document.getElementById('input-profile-foto');
+      if (!input) return alert('Input foto profil tidak ditemukan.');
+      input.value = '';
+      try { input.click(); }
+      catch (err) { alert('Tidak dapat membuka galeri. Coba izinkan akses file pada browser.'); }
     }
-    function simpanProfil() { 
-      localStorage.setItem('wistara_nama', document.getElementById('input-profile-name').value || "WISTARA-STORE"); 
-      localStorage.setItem('wistara_desc', document.getElementById('input-profile-desc').value || "SISTEM KASIR DIGITAL"); 
-      if(tempFotoProfilBase64) localStorage.setItem('wistara_foto', tempFotoProfilBase64); 
-      muatProfilToko(); alert("Profil Diperbarui!"); 
+
+    function bukaPemilihBackground() {
+      const input = document.getElementById('input-bg');
+      if (!input) return alert('Input wallpaper tidak ditemukan.');
+      input.value = '';
+      try { input.click(); }
+      catch (err) { alert('Tidak dapat membuka galeri. Coba izinkan akses file pada browser.'); }
     }
-    function muatBackgroundLokal() { let bg = localStorage.getItem('wistara_bg'); if (bg) document.body.style.backgroundImage = 'url(' + bg + ')'; }
-    function prosesGantiBackground(e) { 
-      let f = e.target.files[0]; if(!f) return; 
-      let r = new FileReader(); 
-      r.onload = ev => { 
-        let img = new Image(); 
-        img.onload = () => { 
-          let cvs = document.createElement('canvas'), ctx = cvs.getContext('2d'), max = 1200, w = img.width, h = img.height; 
-          if(w > h) { if(w > max) { h *= max/w; w = max; } } else { if(h > max) { w *= max/h; h = max; } } 
-          cvs.width = w; cvs.height = h; ctx.drawImage(img, 0, 0, w, h); 
-          let url = cvs.toDataURL('image/jpeg', 0.7); 
-          document.body.style.backgroundImage = 'url(' + url + ')'; 
-          localStorage.setItem('wistara_bg', url); 
-        }; 
-        img.src = ev.target.result; 
-      }; 
-      r.readAsDataURL(f); 
+
+    function kompresGambarLokal(file, maxSize, quality) {
+      return new Promise(function(resolve, reject) {
+        if (!file) return reject(new Error('Tidak ada file yang dipilih.'));
+        if (!/^image\//i.test(file.type || '')) return reject(new Error('File harus berupa gambar.'));
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error('Gagal membaca gambar dari galeri.')); };
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onerror = function() { reject(new Error('Format gambar tidak dapat dibaca.')); };
+          img.onload = function() {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxSize / Math.max(w, h));
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return reject(new Error('Browser tidak mendukung pemrosesan gambar.'));
+            ctx.drawImage(img, 0, 0, w, h);
+            try { resolve(canvas.toDataURL('image/jpeg', quality)); }
+            catch (err) { reject(new Error('Gagal mengolah gambar.')); }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
-    function resetBackground() { localStorage.removeItem('wistara_bg'); document.body.style.backgroundImage = "var(--bg-image)"; }
+
+    async function previewFotoProfil(e) {
+      const file = e && e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      try {
+        const data = await kompresGambarLokal(file, 420, 0.68);
+        tempFotoProfilBase64 = data;
+        const img = document.getElementById('profile-img');
+        const icon = document.getElementById('profile-icon');
+        if (img) { img.src = data; img.style.display = 'block'; }
+        if (icon) icon.style.display = 'none';
+        // Simpan langsung agar foto tidak hilang ketika pengguna berpindah menu.
+        try { localStorage.setItem('wistara_foto', data); }
+        catch (storageErr) { alert('Foto sudah dipasang, tetapi penyimpanan browser penuh. Coba gambar yang lebih kecil.'); }
+      } catch (err) {
+        alert(err.message || 'Gagal mengganti foto profil.');
+      } finally {
+        if (e && e.target) e.target.value = '';
+      }
+    }
+
+    function simpanProfil() {
+      localStorage.setItem('wistara_nama', document.getElementById('input-profile-name').value || "WISTARA-STORE");
+      localStorage.setItem('wistara_desc', document.getElementById('input-profile-desc').value || "SISTEM KASIR DIGITAL");
+      if (tempFotoProfilBase64) {
+        try { localStorage.setItem('wistara_foto', tempFotoProfilBase64); }
+        catch (err) { alert('Nama dan deskripsi disimpan, tetapi penyimpanan foto penuh.'); }
+      }
+      muatProfilToko();
+      alert("Profil Diperbarui!");
+    }
+
+    function muatBackgroundLokal() {
+      const bg = localStorage.getItem('wistara_bg');
+      if (bg) document.body.style.backgroundImage = 'url("' + bg + '")';
+      else document.body.style.removeProperty('background-image');
+    }
+
+    async function prosesGantiBackground(e) {
+      const file = e && e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      try {
+        const url = await kompresGambarLokal(file, 1500, 0.66);
+        document.body.style.backgroundImage = 'url("' + url + '")';
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center';
+        document.body.style.backgroundAttachment = 'fixed';
+        try { localStorage.setItem('wistara_bg', url); }
+        catch (storageErr) {
+          alert('Wallpaper sudah diterapkan untuk sesi ini, tetapi penyimpanan browser penuh sehingga belum bisa disimpan permanen. Pilih gambar yang lebih kecil.');
+        }
+      } catch (err) {
+        alert(err.message || 'Gagal mengganti wallpaper.');
+      } finally {
+        if (e && e.target) e.target.value = '';
+      }
+    }
+
+    function resetBackground() {
+      localStorage.removeItem('wistara_bg');
+      document.body.style.removeProperty('background-image');
+      document.body.style.removeProperty('background-size');
+      document.body.style.removeProperty('background-position');
+      document.body.style.removeProperty('background-attachment');
+    }
+
 
     async function backupSemuaData() {
       let btn = document.getElementById('btn-backup'); let textAsli = btn.innerHTML;
@@ -3386,7 +4006,7 @@ function muatKeuangan(){
 
 
         window.onload = function() {
-       let s = document.getElementById('opacity-slider'); if(s) s.value = savedOpacity;
+       let s = document.getElementById('opacity-slider'); if(s) { s.value = savedOpacity; setOpacity(savedOpacity); }
        muatBackgroundLokal(); muatProfilToko(); updateBtnMode();
        muatDataSemua(); muatStok(); muatServer(); muatTabungan(); muatCelengan(); muatKreditur(); muatDaftarBon();
        
