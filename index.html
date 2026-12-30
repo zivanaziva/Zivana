@@ -1046,8 +1046,12 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
     #tab-beranda > div[style*="repeat(4, 1fr)"] .glass-panel > div:first-child{font-size:.58rem!important;letter-spacing:.25px;min-height:25px;display:flex;align-items:center;justify-content:center}
     #tab-beranda > div[style*="repeat(4, 1fr)"] .glass-panel > div:last-child{font-size:clamp(.66rem,2.5vw,.82rem)!important}
     .home-quick-menu{margin-top:0!important}
-    .home-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important}
-    .home-menu-grid .menu-icon{width:clamp(49px,15vw,62px);height:clamp(49px,15vw,62px);border-radius:19px;box-shadow:4px 5px 0 var(--pill-shadow)!important}
+    .home-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;align-items:stretch}
+    /* Tile Beranda diperbesar dan disejajarkan; bentuk ikon asli tetap dipertahankan */
+    .home-menu-grid .menu-item{min-width:0;min-height:104px;padding:10px 4px 11px!important;display:flex;align-items:center;justify-content:center;gap:0;border:1.5px solid var(--pill-outline)!important;border-radius:22px!important;background:color-mix(in srgb,var(--panel-bg) 92%,var(--primary) 8%)!important;box-shadow:3px 4px 0 var(--pill-shadow),0 7px 14px rgba(0,0,0,.06)!important}
+    .home-menu-grid .menu-icon{width:clamp(49px,15vw,62px)!important;height:clamp(49px,15vw,62px)!important;min-width:clamp(49px,15vw,62px)!important;min-height:clamp(49px,15vw,62px)!important;margin:0 auto 8px!important;border-radius:19px!important;box-shadow:4px 5px 0 var(--pill-shadow)!important}
+    .home-menu-grid .menu-text{font-size:clamp(.66rem,2.6vw,.76rem)!important;line-height:1.15;font-weight:850;text-align:center;white-space:nowrap}
+    @media(max-width:360px){.home-menu-grid{gap:7px!important}.home-menu-grid .menu-item{min-height:96px;padding:8px 2px 9px!important}.home-menu-grid .menu-icon{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}}
     .more-menu-panel{margin-top:15px}
     .more-menu-subtitle{margin:-5px 0 12px;color:var(--text-muted);font-size:.78rem;font-weight:600}
     .more-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 8px!important}
@@ -1056,6 +1060,29 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
     .more-menu-grid .menu-text{font-size:.67rem;overflow-wrap:anywhere}
     #panel-catatan{scroll-margin-top:18px}
     @media(max-width:360px){.more-menu-grid{gap:14px 4px!important}.more-menu-grid .menu-text{font-size:.61rem}}
+
+    .home-analytics{padding:16px 14px!important;margin-bottom:15px!important;border-radius:24px!important;overflow:hidden}
+    .home-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+    .home-analytics-title{font-size:.9rem;font-weight:950;color:var(--primary);letter-spacing:.2px}
+    .home-analytics-period{display:flex;align-items:center;gap:6px}
+    .home-analytics-period small{font-size:.65rem;color:var(--text-muted);font-weight:800}
+    .home-analytics-period select{width:auto;max-width:125px;padding:7px 9px;border-radius:999px;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--text-main);font-size:.68rem;font-weight:850}
+    .home-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+    .home-metric-card{min-width:0;padding:10px 4px 11px!important;text-align:center;border-radius:19px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:2px 3px 0 var(--pill-shadow),0 6px 13px rgba(0,0,0,.06)!important}
+    .home-metric-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--menu-icon-bg);color:var(--primary);font-size:1.2rem;margin-bottom:2px}
+    .home-metric-label{font-size:clamp(.48rem,2vw,.62rem);line-height:1.15;min-height:23px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--text-muted)}
+    .home-metric-value{font-size:clamp(.62rem,2.45vw,.86rem);font-weight:950;line-height:1.15;overflow-wrap:anywhere;color:var(--primary)}
+    .metric-omset .home-metric-icon{color:var(--color-blue)} .metric-omset .home-metric-value{color:var(--color-blue)}
+    .metric-bersih .home-metric-icon{color:var(--color-success)} .metric-bersih .home-metric-value{color:var(--color-success)}
+    .metric-trx .home-metric-icon{color:#8054b8} .metric-trx .home-metric-value{color:#8054b8}
+    .home-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 9px;color:var(--primary);font-size:.88rem;font-weight:950}
+    .home-chart-heading input{width:auto;max-width:145px;padding:7px 9px;border-radius:999px;border:1.5px solid var(--input-border);font-family:inherit;font-size:.68rem;font-weight:850;color:var(--text-main);background:var(--input-bg)}
+    .home-average{text-align:center;color:var(--primary);font-size:.74rem;font-weight:950;margin:5px 0 9px;padding:8px;border-radius:13px;background:var(--input-bg)}
+    .home-chart-wrap{position:relative;width:100%;height:220px}
+    .home-insight-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:15px;background:var(--input-bg);color:var(--text-main);font-size:.66rem;font-weight:850}
+    .home-insight-strip span:first-child{color:var(--primary)}
+    .home-insight-strip i{font-size:1rem;margin-right:3px}
+    @media(max-width:360px){.home-metric-grid{gap:5px}.home-metric-card{padding:8px 2px!important}.home-metric-icon{width:32px;height:32px}.home-chart-wrap{height:195px}.home-insight-strip{font-size:.59rem}}
   </style>
 </head>
 <body>
@@ -1068,32 +1095,34 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
         <div id="dash-toko-desc" class="dash-marquee" aria-label="Informasi toko berjalan"><div class="dash-marquee-track"><span>SISTEM KASIR DIGITAL BUAT PRIBADI BUKAN UNTUK PUBLIK</span><span>SISTEM KASIR DIGITAL BUAT PRIBADI BUKAN UNTUK PUBLIK</span></div></div>
       </div>
 
-      <!-- GRAFIK STATISTIK LABA DI BERANDA -->
-      <div class="glass-panel card home-profit-chart" style="padding:16px 14px; margin-bottom:15px; border-radius:22px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <div style="font-size:.9rem; font-weight:900; color:var(--primary);"><i class="ph-fill ph-chart-line-up"></i> STATISTIK LABA</div>
-          <input type="month" id="filter-bulan-beranda" aria-label="Pilih bulan grafik laba" onchange="renderKurvaBeranda()" style="width:auto; max-width:155px; padding:7px 9px; border-radius:11px; border:2px solid var(--input-border); font-family:inherit; font-size:.72rem; font-weight:800; color:var(--text-main); background:var(--input-bg);">
+      <!-- STATISTIK BERANDA: RINGKASAN + GRAFIK -->
+      <section class="glass-panel home-analytics" aria-label="Statistik transaksi dan laba">
+        <div class="home-analytics-head">
+          <div class="home-analytics-title"><i class="ph-fill ph-chart-line-up"></i> STATISTIK TRANSAKSI</div>
+          <div class="home-analytics-period">
+            <small id="label-periode-dash">Hari ini</small>
+            <select id="mode-periode-dash" onchange="ubahModeRingkasanDash(this.value)" aria-label="Periode ringkasan transaksi">
+              <option value="harian" selected>Harian</option>
+              <option value="custom">Custom tanggal</option>
+            </select>
+          </div>
         </div>
-        <div id="judul-rata-beranda" style="text-align:center; color:var(--primary); font-size:.76rem; font-weight:900; margin:4px 0 10px;">🎯 RATA-RATA LABA: Rp 0 / HARI</div>
-        <div style="position:relative; width:100%; height:210px;"><canvas id="kurvaBerandaChart" aria-label="Grafik laba harian per bulan"></canvas></div>
-      </div>
 
-      <div class="dash-stats-heading" style="align-items:center; gap:8px; flex-wrap:wrap;">
-        <span><i class="ph-fill ph-chart-line-up"></i> STATISTIK TRANSAKSI</span>
-        <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
-          <small id="label-periode-dash" style="font-weight:800; color:var(--text-muted);">Hari ini</small>
-          <select id="mode-periode-dash" onchange="ubahModeRingkasanDash(this.value)" aria-label="Periode statistik beranda" style="width:auto; max-width:145px; padding:6px 9px; border-radius:10px; font-size:.68rem; font-weight:800;">
-            <option value="harian" selected>Harian</option>
-            <option value="custom">Custom tanggal</option>
-          </select>
+        <div class="home-metric-grid">
+          <div class="glass-panel home-metric-card metric-modal"><div class="home-metric-icon"><i class="ph-fill ph-money"></i></div><div class="home-metric-label">TOTAL MODAL</div><div id="dash-modal" class="home-metric-value">Rp 0</div></div>
+          <div class="glass-panel home-metric-card metric-omset"><div class="home-metric-icon"><i class="ph-fill ph-hand-coins"></i></div><div class="home-metric-label">MODAL + JUAL</div><div id="dash-omset" class="home-metric-value">Rp 0</div></div>
+          <div class="glass-panel home-metric-card metric-bersih"><div class="home-metric-icon"><i class="ph-fill ph-chart-line-up"></i></div><div class="home-metric-label">PENDAPATAN BERSIH</div><div id="dash-bersih" class="home-metric-value">Rp 0</div></div>
+          <div class="glass-panel home-metric-card metric-trx"><div class="home-metric-icon"><i class="ph-fill ph-check-square"></i></div><div class="home-metric-label">TOTAL TRX</div><div id="dash-trx" class="home-metric-value">0</div></div>
         </div>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 15px; margin-bottom: 20px;">
-        <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">TOTAL<br>MODAL</div><div id="dash-modal" style="font-size: 0.75rem; color: var(--color-warning); font-weight: 900; word-break: break-word;">Rp 0</div></div>
-        <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">MODAL +<br>JUAL</div><div id="dash-omset" style="font-size: 0.75rem; color: var(--color-blue); font-weight: 900; word-break: break-word;">Rp 0</div></div>
-        <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">PENDAPATAN<br>BERSIH</div><div id="dash-bersih" style="font-size: 0.75rem; color: var(--color-success); font-weight: 900; word-break: break-word;">Rp 0</div></div>
-        <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">TOTAL<br>TRX</div><div id="dash-trx" style="font-size: 0.9rem; color: var(--primary); font-weight: 900; word-break: break-word;">0</div></div>
-      </div>
+
+        <div class="home-chart-heading">
+          <div><i class="ph-fill ph-trophy"></i> GRAFIK LABA HARIAN</div>
+          <input type="month" id="filter-bulan-beranda" aria-label="Pilih bulan grafik laba" onchange="renderKurvaBeranda()">
+        </div>
+        <div id="judul-rata-beranda" class="home-average">🎯 RATA-RATA LABA: Rp 0 / HARI</div>
+        <div class="home-chart-wrap"><canvas id="kurvaBerandaChart" aria-label="Grafik laba harian per bulan"></canvas></div>
+        <div class="home-insight-strip"><span><i class="ph-fill ph-lightbulb"></i> RINGKASAN LABA</span><span id="insight-laba-terbaik">Hari terbaik: —</span></div>
+      </section>
 
       <div id="wadah-tanggal-rahasia" style="display: none; justify-content: center; margin-top: -8px; margin-bottom: 14px; animation: fadeIn 0.3s ease;">
         <div style="background: var(--input-bg); padding: 8px 12px; border-radius: 14px; border: 2px dashed var(--primary); display: flex; align-items: center; gap: 10px; width:100%; box-sizing:border-box;">
@@ -2943,6 +2972,8 @@ function muatKeuangan(){
       }
       const rata = hariAktif ? total / hariAktif : 0;
       if (judul) judul.textContent = '🎯 RATA-RATA LABA: Rp ' + Math.round(rata).toLocaleString('id-ID') + ' / HARI';
+      const insight = document.getElementById('insight-laba-terbaik');
+      if (insight) { const puncak = nilai.reduce((best, v, idx) => v > best.nilai ? {nilai:v, hari:idx+1} : best, {nilai:0, hari:0}); insight.textContent = puncak.nilai > 0 ? 'Hari terbaik: ' + puncak.hari + ' (' + ('Rp ' + Math.round(puncak.nilai).toLocaleString('id-ID')) + ')' : 'Belum ada laba tercatat'; }
       const style = getComputedStyle(document.documentElement);
       const prim = style.getPropertyValue('--primary').trim() || '#8b4513';
       const txt = style.getPropertyValue('--text-main').trim() || '#444';
