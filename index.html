@@ -1036,6 +1036,27 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 }
 </style>
 
+
+  <style id="wistara-home-dashboard-refresh">
+    .dash-stats-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 3px 9px;color:var(--primary);font-weight:900;font-size:.88rem;letter-spacing:.35px}
+    .dash-stats-heading i{margin-right:5px}
+    .dash-stats-heading small{font-size:.68rem;color:var(--text-muted);font-weight:700}
+    #tab-beranda > div[style*="repeat(4, 1fr)"]{gap:7px!important;margin-top:0!important;margin-bottom:16px!important}
+    #tab-beranda > div[style*="repeat(4, 1fr)"] .glass-panel{min-width:0;border-radius:20px!important;padding:13px 5px!important;box-shadow:3px 4px 0 var(--pill-shadow),0 8px 18px rgba(0,0,0,.07)!important}
+    #tab-beranda > div[style*="repeat(4, 1fr)"] .glass-panel > div:first-child{font-size:.58rem!important;letter-spacing:.25px;min-height:25px;display:flex;align-items:center;justify-content:center}
+    #tab-beranda > div[style*="repeat(4, 1fr)"] .glass-panel > div:last-child{font-size:clamp(.66rem,2.5vw,.82rem)!important}
+    .home-quick-menu{margin-top:0!important}
+    .home-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important}
+    .home-menu-grid .menu-icon{width:clamp(49px,15vw,62px);height:clamp(49px,15vw,62px);border-radius:19px;box-shadow:4px 5px 0 var(--pill-shadow)!important}
+    .more-menu-panel{margin-top:15px}
+    .more-menu-subtitle{margin:-5px 0 12px;color:var(--text-muted);font-size:.78rem;font-weight:600}
+    .more-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 8px!important}
+    .more-menu-grid .menu-icon{width:clamp(48px,14vw,60px);height:clamp(48px,14vw,60px);border-radius:18px;box-shadow:4px 5px 0 var(--pill-shadow)!important}
+    .more-menu-grid .menu-item{min-width:0}
+    .more-menu-grid .menu-text{font-size:.67rem;overflow-wrap:anywhere}
+    #panel-catatan{scroll-margin-top:18px}
+    @media(max-width:360px){.more-menu-grid{gap:14px 4px!important}.more-menu-grid .menu-text{font-size:.61rem}}
+  </style>
 </head>
 <body>
 
@@ -1047,37 +1068,53 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
         <div id="dash-toko-desc" class="dash-marquee" aria-label="Informasi toko berjalan"><div class="dash-marquee-track"><span>SISTEM KASIR DIGITAL BUAT PRIBADI BUKAN UNTUK PUBLIK</span><span>SISTEM KASIR DIGITAL BUAT PRIBADI BUKAN UNTUK PUBLIK</span></div></div>
       </div>
 
-      <div class="glass-panel card">
-        <div class="card-title"><i class="ph-fill ph-squares-four"></i> MENU DASHBOARD</div>
-        <div class="menu-grid">
-          <div class="menu-item" onclick="switchTab('tab-input', null)"><div class="menu-icon"><i class="ph-fill ph-lightning"></i></div><div class="menu-text">Input Trx</div></div>
-          <div class="menu-item" onclick="switchTab('tab-stok', null)"><div class="menu-icon"><i class="ph-fill ph-package"></i></div><div class="menu-text">Stok</div></div>
-          <div class="menu-item" onclick="switchTab('tab-bon', null)"><div class="menu-icon"><i class="ph-fill ph-notebook"></i></div><div class="menu-text">Bon</div></div>
-          <div class="menu-item" onclick="switchTab('tab-bayar', null)"><div class="menu-icon"><i class="ph-fill ph-hand-coins"></i></div><div class="menu-text">Bayar</div></div>
-          <div class="menu-item" onclick="switchTab('tab-keuangan', null)"><div class="menu-icon"><i class="ph-fill ph-wallet"></i></div><div class="menu-text">Keuangan</div></div>
-          <div class="menu-item" onclick="switchTab('tab-server', null)"><div class="menu-icon"><i class="ph-fill ph-hard-drives"></i></div><div class="menu-text">Server</div></div>
-          <div class="menu-item" onclick="switchTab('tab-tabungan', null)"><div class="menu-icon"><i class="ph-fill ph-vault"></i></div><div class="menu-text">Tabungan</div></div>
-          <div class="menu-item" onclick="switchTab('tab-statistik', null)"><div class="menu-icon"><i class="ph-fill ph-chart-line-up"></i></div><div class="menu-text">Statistik</div></div>
-          <div class="menu-item" onclick="switchTab('tab-investasi', null)"><div class="menu-icon"><i class="ph-fill ph-target"></i></div><div class="menu-text">Celengan</div></div>
-          <div class="menu-item" onclick="switchTab('tab-kreditur', null)"><div class="menu-icon"><i class="ph-fill ph-users-three"></i></div><div class="menu-text">Kreditur</div></div>
-          <div class="menu-item" onclick="switchTab('tab-trx-online', null)"><div class="menu-icon"><i class="ph-fill ph-globe"></i></div><div class="menu-text">Trx Online</div></div>
-          <div class="menu-item" onclick="switchTab('tab-lainnya', null)"><div class="menu-icon"><i class="ph-fill ph-dots-nine"></i></div><div class="menu-text">Lainnya</div></div>
+      <!-- GRAFIK STATISTIK LABA DI BERANDA -->
+      <div class="glass-panel card home-profit-chart" style="padding:16px 14px; margin-bottom:15px; border-radius:22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <div style="font-size:.9rem; font-weight:900; color:var(--primary);"><i class="ph-fill ph-chart-line-up"></i> STATISTIK LABA</div>
+          <input type="month" id="filter-bulan-beranda" aria-label="Pilih bulan grafik laba" onchange="renderKurvaBeranda()" style="width:auto; max-width:155px; padding:7px 9px; border-radius:11px; border:2px solid var(--input-border); font-family:inherit; font-size:.72rem; font-weight:800; color:var(--text-main); background:var(--input-bg);">
         </div>
+        <div id="judul-rata-beranda" style="text-align:center; color:var(--primary); font-size:.76rem; font-weight:900; margin:4px 0 10px;">🎯 RATA-RATA LABA: Rp 0 / HARI</div>
+        <div style="position:relative; width:100%; height:210px;"><canvas id="kurvaBerandaChart" aria-label="Grafik laba harian per bulan"></canvas></div>
       </div>
 
-      <div id="wadah-tanggal-rahasia" style="display: none; justify-content: center; margin-top: 15px; margin-bottom: 10px; animation: fadeIn 0.3s ease;">
-        <div style="background: var(--input-bg); padding: 8px 12px; border-radius: 14px; border: 2px dashed var(--primary); display: flex; align-items: center; gap: 10px;">
-          <span style="font-size:0.7rem; font-weight:900; color:var(--primary);"><i class="ph-fill ph-calendar-blank"></i> TANGGAL:</span>
-          <input type="date" id="filter-tgl-dash" onchange="renderRingkasanDash()" style="padding: 6px; border-radius: 8px; border: 2px solid var(--input-border); background: var(--panel-bg); color: var(--text-main); font-weight: 800; font-family: inherit; font-size: 0.75rem; outline: none;">
+      <div class="dash-stats-heading" style="align-items:center; gap:8px; flex-wrap:wrap;">
+        <span><i class="ph-fill ph-chart-line-up"></i> STATISTIK TRANSAKSI</span>
+        <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+          <small id="label-periode-dash" style="font-weight:800; color:var(--text-muted);">Hari ini</small>
+          <select id="mode-periode-dash" onchange="ubahModeRingkasanDash(this.value)" aria-label="Periode statistik beranda" style="width:auto; max-width:145px; padding:6px 9px; border-radius:10px; font-size:.68rem; font-weight:800;">
+            <option value="harian" selected>Harian</option>
+            <option value="custom">Custom tanggal</option>
+          </select>
         </div>
       </div>
-
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 15px; margin-bottom: 20px; user-select: none; cursor: pointer;" ondblclick="toggleTanggalRahasia()" title="Klik 2x untuk atur tanggal">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 15px; margin-bottom: 20px;">
         <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">TOTAL<br>MODAL</div><div id="dash-modal" style="font-size: 0.75rem; color: var(--color-warning); font-weight: 900; word-break: break-word;">Rp 0</div></div>
         <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">MODAL +<br>JUAL</div><div id="dash-omset" style="font-size: 0.75rem; color: var(--color-blue); font-weight: 900; word-break: break-word;">Rp 0</div></div>
         <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">PENDAPATAN<br>BERSIH</div><div id="dash-bersih" style="font-size: 0.75rem; color: var(--color-success); font-weight: 900; word-break: break-word;">Rp 0</div></div>
         <div class="glass-panel" style="padding: 12px 4px; text-align: center; border-radius: 14px;"><div style="font-size: 0.55rem; color: var(--text-muted); font-weight: 800; line-height: 1.1; margin-bottom: 4px;">TOTAL<br>TRX</div><div id="dash-trx" style="font-size: 0.9rem; color: var(--primary); font-weight: 900; word-break: break-word;">0</div></div>
       </div>
+
+      <div id="wadah-tanggal-rahasia" style="display: none; justify-content: center; margin-top: -8px; margin-bottom: 14px; animation: fadeIn 0.3s ease;">
+        <div style="background: var(--input-bg); padding: 8px 12px; border-radius: 14px; border: 2px dashed var(--primary); display: flex; align-items: center; gap: 10px; width:100%; box-sizing:border-box;">
+          <span style="font-size:0.7rem; font-weight:900; color:var(--primary); white-space:nowrap;"><i class="ph-fill ph-calendar-blank"></i> PILIH TANGGAL:</span>
+          <input type="date" id="filter-tgl-dash" onchange="renderRingkasanDash()" style="flex:1; min-width:0; padding: 6px; border-radius: 8px; border: 2px solid var(--input-border); background: var(--panel-bg); color: var(--text-main); font-weight: 800; font-family: inherit; font-size: 0.75rem; outline: none;">
+        </div>
+      </div>
+
+      <div class="glass-panel card home-quick-menu">
+        <div class="card-title"><i class="ph-fill ph-squares-four"></i> MENU UTAMA</div>
+        <div class="menu-grid home-menu-grid">
+          <div class="menu-item" onclick="switchTab('tab-input', null)"><div class="menu-icon"><i class="ph-fill ph-lightning"></i></div><div class="menu-text">Input Trx</div></div>
+          <div class="menu-item" onclick="switchTab('tab-bayar', null)"><div class="menu-icon"><i class="ph-fill ph-hand-coins"></i></div><div class="menu-text">Bayar</div></div>
+          <div class="menu-item" onclick="switchTab('tab-server', null)"><div class="menu-icon"><i class="ph-fill ph-hard-drives"></i></div><div class="menu-text">Server</div></div>
+          <div class="menu-item" onclick="switchTab('tab-lainnya', null)"><div class="menu-icon"><i class="ph-fill ph-dots-nine"></i></div><div class="menu-text">Lainnya</div></div>
+        </div>
+      </div>
+
+
+
+
 
       <div class="glass-panel card" style="padding: 18px;">
         <div style="font-size: 0.95rem; font-weight: 900; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
@@ -1145,7 +1182,26 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 
     <!-- TAB LAINNYA -->
     <div id="tab-lainnya" class="section">
-      <!-- FITUR CATATAN -->
+      <div class="glass-panel card more-menu-panel">
+        <div class="card-title"><i class="ph-fill ph-squares-four"></i> MENU LAINNYA</div>
+        <p class="more-menu-subtitle">Pilih fitur yang ingin dibuka</p>
+        <div class="menu-grid more-menu-grid">
+          <div class="menu-item" onclick="switchTab('tab-stok', null)"><div class="menu-icon"><i class="ph-fill ph-package"></i></div><div class="menu-text">Stok</div></div>
+          <div class="menu-item" onclick="switchTab('tab-bon', null)"><div class="menu-icon"><i class="ph-fill ph-notebook"></i></div><div class="menu-text">Bon</div></div>
+          <div class="menu-item" onclick="switchTab('tab-keuangan', null)"><div class="menu-icon"><i class="ph-fill ph-wallet"></i></div><div class="menu-text">Keuangan</div></div>
+          <div class="menu-item" onclick="switchTab('tab-tabungan', null)"><div class="menu-icon"><i class="ph-fill ph-vault"></i></div><div class="menu-text">Tabungan</div></div>
+          <div class="menu-item" onclick="switchTab('tab-statistik', null)"><div class="menu-icon"><i class="ph-fill ph-chart-line-up"></i></div><div class="menu-text">Statistik</div></div>
+          <div class="menu-item" onclick="switchTab('tab-investasi', null)"><div class="menu-icon"><i class="ph-fill ph-target"></i></div><div class="menu-text">Celengan</div></div>
+          <div class="menu-item" onclick="switchTab('tab-kreditur', null)"><div class="menu-icon"><i class="ph-fill ph-users-three"></i></div><div class="menu-text">Kreditur</div></div>
+          <div class="menu-item" onclick="switchTab('tab-trx-online', null)"><div class="menu-icon"><i class="ph-fill ph-globe"></i></div><div class="menu-text">Trx Online</div></div>
+          <div class="menu-item" onclick="switchTab('tab-catatan', null)"><div class="menu-icon"><i class="ph-fill ph-notepad"></i></div><div class="menu-text">Catatan</div></div>
+          <div class="menu-item" onclick="backupSemuaData()"><div class="menu-icon"><i class="ph-fill ph-database"></i></div><div class="menu-text">Backup</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB CATATAN: DIBUKA TERPISAH DARI MENU LAINNYA -->
+    <div id="tab-catatan" class="section">
       <div class="glass-panel card" style="margin-top: 15px;">
         <div class="card-title"><i class="ph-fill ph-notepad"></i> BUAT CATATAN</div>
         <div class="input-group">
@@ -1153,21 +1209,10 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
         </div>
         <button type="button" class="btn" onclick="simpanCatatan()" id="btn-simpan-catatan" style="margin-top: 5px;"><i class="ph-fill ph-floppy-disk"></i> SIMPAN CATATAN</button>
       </div>
-      
-      <div class="glass-panel card">
+
+      <div class="glass-panel card" id="panel-catatan">
         <div class="card-title" style="justify-content:space-between;"><span><i class="ph-fill ph-list-bullets"></i> DAFTAR CATATAN</span></div>
         <div id="list-catatan"></div>
-      </div>
-
-      <!-- FITUR BACKUP -->
-      <div class="glass-panel card">
-        <div class="card-title"><i class="ph-fill ph-database"></i> BACKUP DATA (PENGAMANAN)</div>
-        <p style="font-size: 0.85rem; color: var(--text-main); font-weight:700; margin-bottom: 15px;">
-          Download seluruh data (Transaksi, Bon, Stok, Celengan, dll) ke dalam HP/Laptop Anda. Lakukan ini seminggu sekali untuk berjaga-jaga jika database Firebase bermasalah.
-        </p>
-        <button type="button" class="btn" style="background: linear-gradient(135deg, #059669, #10b981);" onclick="backupSemuaData()" id="btn-backup">
-          <i class="ph-bold ph-download-simple"></i> DOWNLOAD BACKUP (.JSON)
-        </button>
       </div>
     </div>
 
@@ -2018,7 +2063,7 @@ function muatKeuangan(){
       if(tabId === 'tab-server') muatServer(); 
       if(tabId === 'tab-tabungan') muatTabungan(); 
       if(tabId === 'tab-kreditur') muatKreditur();
-      if(tabId === 'tab-lainnya') muatCatatan();
+      if(tabId === 'tab-catatan') muatCatatan();
       
       // --- INI TAMBAHAN UNTUK TAB TRX ONLINE ---
       if(tabId === 'tab-trx-online') {
@@ -2096,8 +2141,8 @@ function muatKeuangan(){
           });
           
           dataCacheKeseluruhan = listSemua; 
-          renderRingkasanDash(); 
-          try { renderKurvaUsaha(listSemua); } catch(err) {}
+          renderRingkasanDash();
+          try { renderKurvaUsaha(listSemua); renderKurvaBeranda(); } catch(err) { console.warn('Grafik beranda:', err); }
           
           let nHTML = '', kHTML = '';
           nUnik.forEach(v => nHTML += `<option value="${v}">`); kUnik.forEach(v => kHTML += `<option value="${v}">`);
@@ -2562,9 +2607,64 @@ function muatKeuangan(){
       });
     }
 
+    function tanggalHariIniDash() {
+      let now = new Date();
+      let offset = now.getTimezoneOffset();
+      return new Date(now.getTime() - offset * 60000).toISOString().slice(0, 10);
+    }
+
+    function ubahModeRingkasanDash(mode) {
+      let wadah = document.getElementById('wadah-tanggal-rahasia');
+      let inputTgl = document.getElementById('filter-tgl-dash');
+      let label = document.getElementById('label-periode-dash');
+      if (mode === 'custom') {
+        wadah.style.display = 'flex';
+        if (!inputTgl.value) inputTgl.value = tanggalHariIniDash();
+        if (label) label.textContent = 'Tanggal pilihan';
+      } else {
+        wadah.style.display = 'none';
+        if (inputTgl) inputTgl.value = tanggalHariIniDash();
+        if (label) label.textContent = 'Hari ini';
+      }
+      renderRingkasanDash();
+    }
+
+    function renderGrafikOmzet7Hari() {
+      const host = document.getElementById('grafik-omzet-7hari');
+      const totalEl = document.getElementById('grafik-total-7hari');
+      if (!host) return;
+      const now = new Date();
+      const hari = [];
+      let total = 0;
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const key = `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+        const nilai = (Array.isArray(dataCacheKeseluruhan) ? dataCacheKeseluruhan : []).reduce((sum, item) => {
+          return sum + (formatTgl(item.tanggal) === key ? (Number(item.harga) || 0) : 0);
+        }, 0);
+        total += nilai;
+        hari.push({ label: ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()], nilai, tanggal: key });
+      }
+      const max = Math.max(1, ...hari.map(x => x.nilai));
+      if (totalEl) totalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+      host.innerHTML = hari.map(x => {
+        const tinggi = x.nilai > 0 ? Math.max(8, Math.round((x.nilai / max) * 82)) : 4;
+        const aktif = x.tanggal === formatTgl(tanggalHariIniDash());
+        const nilaiRingkas = x.nilai >= 1000000 ? (x.nilai/1000000).toFixed(1)+'jt' : x.nilai >= 1000 ? Math.round(x.nilai/1000)+'k' : String(x.nilai);
+        return `<div title="${x.tanggal}: Rp ${x.nilai.toLocaleString('id-ID')}" style="min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px;">
+          <span style="font-size:.55rem; font-weight:800; color:var(--text-muted); white-space:nowrap;">${x.nilai ? nilaiRingkas : '—'}</span>
+          <div style="height:88px; width:100%; display:flex; align-items:flex-end; justify-content:center;"><div style="height:${tinggi}px; width:min(24px,75%); border-radius:7px 7px 3px 3px; background:${aktif ? 'var(--primary)' : 'var(--color-blue)'}; opacity:${x.nilai ? 1 : .25}; box-shadow:0 3px 8px rgba(0,0,0,.12);"></div></div>
+          <span style="font-size:.62rem; font-weight:900; color:${aktif ? 'var(--primary)' : 'var(--text-muted)'};">${x.label}</span>
+        </div>`;
+      }).join('');
+    }
+
     function renderRingkasanDash() {
       let inputTgl = document.getElementById('filter-tgl-dash');
-      let tglPilih = inputTgl && inputTgl.value ? inputTgl.value : new Date().toLocaleDateString('en-CA');
+      let modeEl = document.getElementById('mode-periode-dash');
+      let mode = modeEl ? modeEl.value : 'harian';
+      let tglPilih = mode === 'custom' && inputTgl && inputTgl.value ? inputTgl.value : tanggalHariIniDash();
+      if (mode !== 'custom' && inputTgl) inputTgl.value = tglPilih;
       let tglDB = formatTgl(tglPilih);
       if(inputTgl && !inputTgl.value) inputTgl.value = tglPilih;
       let tMod = 0, tJual = 0, tTrx = 0; let listPilihan = [];
@@ -2576,14 +2676,17 @@ function muatKeuangan(){
       document.getElementById('dash-bersih').innerText = "Rp " + (tJual - tMod).toLocaleString('id-ID'); 
       document.getElementById('dash-trx').innerText = tTrx;
       dataCacheHariIni = listPilihan;
+      renderGrafikOmzet7Hari();
       renderMiniTabelDashboard(dataCacheHariIni, 1);
       if (modeAktif === 'hariini') renderTabelAktif();
     }
     
     function toggleTanggalRahasia() {
-      let wadah = document.getElementById('wadah-tanggal-rahasia'), inputTgl = document.getElementById('filter-tgl-dash');
-      if (wadah.style.display === 'none') { wadah.style.display = 'flex'; if(!inputTgl.value) inputTgl.value = new Date().toLocaleDateString('en-CA'); } 
-      else { wadah.style.display = 'none'; inputTgl.value = ''; renderRingkasanDash(); }
+      let modeEl = document.getElementById('mode-periode-dash');
+      if (modeEl) {
+        modeEl.value = modeEl.value === 'custom' ? 'harian' : 'custom';
+        ubahModeRingkasanDash(modeEl.value);
+      }
     }
 
     var currentPageDashboard = 1; var itemsPerPage = 10;
@@ -2806,6 +2909,53 @@ function muatKeuangan(){
       let tglM = new Date(m); tglM.setHours(0,0,0,0); let tglA = new Date(a); tglA.setHours(23,59,59,999); 
       let res = dataCacheKeseluruhan.filter(i => { let dt = parseTgl(i.tanggal); return dt >= tglM && dt <= tglA; }); 
       modeAktif = 'custom'; updateBtnMode(); tampilkanListTransaksi(res, 1); 
+    }
+
+    function renderKurvaBeranda() {
+      const canvas = document.getElementById('kurvaBerandaChart');
+      const input = document.getElementById('filter-bulan-beranda');
+      const judul = document.getElementById('judul-rata-beranda');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (input && !input.value) {
+        const now = new Date();
+        input.value = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+      }
+      const pilihan = input ? input.value : '';
+      if (!pilihan) return;
+      const pecah = pilihan.split('-');
+      const tahun = Number(pecah[0]), bulan = Number(pecah[1]);
+      const jumlahHari = new Date(tahun, bulan, 0).getDate();
+      const rekap = {};
+      (Array.isArray(dataCacheKeseluruhan) ? dataCacheKeseluruhan : []).forEach(item => {
+        const t = String(item.tanggal || '').split('-');
+        if (Number(t[1]) === bulan && Number(t[2]) === tahun) {
+          const hari = Number(t[0]);
+          if (hari >= 1 && hari <= jumlahHari) rekap[hari] = (rekap[hari] || 0) + ((Number(item.harga)||0) - (Number(item.modal)||0));
+        }
+      });
+      const labels = [], nilai = [];
+      let total = 0, hariAktif = 0;
+      for (let d=1; d<=jumlahHari; d++) {
+        labels.push(String(d));
+        const v = rekap[d] || 0;
+        nilai.push(v);
+        if (rekap[d] !== undefined) { total += v; hariAktif++; }
+      }
+      const rata = hariAktif ? total / hariAktif : 0;
+      if (judul) judul.textContent = '🎯 RATA-RATA LABA: Rp ' + Math.round(rata).toLocaleString('id-ID') + ' / HARI';
+      const style = getComputedStyle(document.documentElement);
+      const prim = style.getPropertyValue('--primary').trim() || '#8b4513';
+      const txt = style.getPropertyValue('--text-main').trim() || '#444';
+      const grid = style.getPropertyValue('--panel-border').trim() || 'rgba(120,120,120,.18)';
+      if (window.homeProfitChart) window.homeProfitChart.destroy();
+      window.homeProfitChart = new Chart(canvas.getContext('2d'), {
+        type:'line',
+        data:{labels:labels, datasets:[
+          {label:'Laba', data:nilai, backgroundColor:'rgba(2,132,199,.10)', borderColor:prim, borderWidth:3, fill:true, tension:.22, pointRadius:2.5, pointHoverRadius:5, pointBackgroundColor:prim},
+          {label:'Rata-rata', data:labels.map(()=>rata), borderColor:'#3b82f6', borderWidth:2, borderDash:[5,5], fill:false, pointRadius:0}
+        ]},
+        options:{responsive:true, maintainAspectRatio:false, interaction:{intersect:false,mode:'index'}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': Rp '+Number(ctx.raw||0).toLocaleString('id-ID');}}}}, scales:{y:{beginAtZero:true,ticks:{color:txt,callback:function(v){return Number(v).toLocaleString('id-ID');}},grid:{color:grid}},x:{ticks:{color:txt,autoSkip:true,maxTicksLimit:15},grid:{color:grid}}}}
+      });
     }
 
     function renderKurvaUsaha(dataList) {
@@ -4008,7 +4158,7 @@ function muatKeuangan(){
         window.onload = function() {
        let s = document.getElementById('opacity-slider'); if(s) { s.value = savedOpacity; setOpacity(savedOpacity); }
        muatBackgroundLokal(); muatProfilToko(); updateBtnMode();
-       muatDataSemua(); muatStok(); muatServer(); muatTabungan(); muatCelengan(); muatKreditur(); muatDaftarBon();
+       renderKurvaBeranda(); muatDataSemua(); muatStok(); muatServer(); muatTabungan(); muatCelengan(); muatKreditur(); muatDaftarBon();
        
        // Panggil fungsi navigasi Enter di sini
        pasangNavigasiEnter();
