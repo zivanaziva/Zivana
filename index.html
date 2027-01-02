@@ -1104,6 +1104,8 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 #tab-stok .stock-item-art { position:relative;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;font-size:30px;overflow:hidden;border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 2px 5px rgba(255,255,255,.65),0 3px 6px rgba(70,45,25,.12); }
 #tab-stok .stock-item-art:after { content:'';position:absolute;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);top:-20px;right:-12px; }
 #tab-stok .stock-item-art.gold{background:linear-gradient(145deg,#ffe7b5,#d99b43);color:#81501e} #tab-stok .stock-item-art.violet{background:linear-gradient(145deg,#eadbff,#aa83d8);color:#603b8d} #tab-stok .stock-item-art.blue{background:linear-gradient(145deg,#d6eaff,#78a9d7);color:#285a91} #tab-stok .stock-item-art.green{background:linear-gradient(145deg,#d9f2d9,#85bd91);color:#286b3d} #tab-stok .stock-item-art.rose{background:linear-gradient(145deg,#ffe0dc,#d88d82);color:#8c4038} #tab-stok .stock-item-art.orange{background:linear-gradient(145deg,#ffe1c5,#e69b60);color:#884a1c}
+#tab-stok .stock-item-art .stock-emoji { position:relative;z-index:1;display:block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:34px;line-height:1;transform:translateY(-1px);filter:drop-shadow(0 2px 1px rgba(80,50,20,.12)); }
+#tab-stok .stock-empty-emoji { font-size:42px;line-height:1.2;display:block; }
 #tab-stok .stock-art-spark { position:absolute;right:5px;bottom:2px;font-size:12px;color:rgba(255,255,255,.9); }
 #tab-stok .stock-item-info { min-width:0; }
 #tab-stok .stock-code-line { display:flex;align-items:center;gap:7px;flex-wrap:wrap; }
@@ -1119,7 +1121,7 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 #tab-stok .stock-delete-btn { width:32px;height:32px;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(177,73,61,.35);background:rgba(190,75,63,.09);color:#ad5148;font-size:16px;margin-top:3px; }
 #tab-stok .stock-empty { display:grid;justify-items:center;gap:7px;padding:28px 12px;color:var(--text-muted);text-align:center; }
 #tab-stok .stock-empty i { font-size:38px;color:var(--primary); } #tab-stok .stock-empty b { color:var(--text-main);font-size:.95rem; } #tab-stok .stock-empty small { font-size:.75rem; }
-@media(max-width:390px){#tab-stok .stock-item-card{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:10px;}#tab-stok .stock-item-art{width:49px;height:49px;font-size:25px;border-radius:15px;}#tab-stok .stock-code{font-size:1rem;}#tab-stok .stock-qty{font-size:1.3rem;min-width:42px;padding:2px 6px;}#tab-stok .stock-section-heading small{font-size:.69rem;} }
+@media(max-width:390px){#tab-stok .stock-item-card{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:10px;}#tab-stok .stock-item-art{width:49px;height:49px;font-size:25px;border-radius:15px;}#tab-stok .stock-item-art .stock-emoji{font-size:28px;}#tab-stok .stock-code{font-size:1rem;}#tab-stok .stock-qty{font-size:1.3rem;min-width:42px;padding:2px 6px;}#tab-stok .stock-section-heading small{font-size:.69rem;} }
 </style>
 </head>
 <body>
@@ -2456,8 +2458,8 @@ function muatKeuangan(){
           if(!lStok) return;
           const totalLabel = document.getElementById('stock-total-label');
           if(totalLabel) totalLabel.textContent = snap.size + ' JENIS PAKET';
-          if(snap.empty) { lStok.innerHTML = '<div class="stock-empty"><i class="ph-duotone ph-package"></i><b>Belum ada stok</b><small>Stok yang kamu tambahkan akan muncul di sini.</small></div>'; return; }
-          const stockIcons = ['ph-package','ph-gift','ph-rocket-launch','ph-cloud','ph-star-four','ph-confetti','ph-cube','ph-game-controller'];
+          if(snap.empty) { lStok.innerHTML = '<div class="stock-empty"><span class="stock-empty-emoji" aria-hidden="true">📦</span><b>Belum ada stok</b><small>Stok yang kamu tambahkan akan muncul di sini.</small></div>'; return; }
+          const stockIcons = ['📦','🎁','🚀','☁️','⭐','🎉','🧸','🎈'];
           const stockColors = ['gold','violet','blue','green','rose','orange'];
           snap.forEach((doc, index) => {
               let item = doc.data() || {}, id = doc.id;
@@ -2469,15 +2471,15 @@ function muatKeuangan(){
               const variant = escapeHTML(item.variant || 'Tanpa variant');
               const safeId = String(id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
               html += `<div class="stock-item-card">
-                <div class="stock-item-art ${tone}"><i class="ph-fill ${icon}"></i><span class="stock-art-spark">✦</span></div>
-                <div class="stock-item-info"><div class="stock-code-line"><span class="stock-code">${kode}</span><span class="stock-status ${low ? 'low' : 'ready'}">${low ? 'MENIPIS' : 'TERSEDIA'}</span></div><div class="stock-variant">${variant}</div><div class="stock-item-caption"><i class="ph-bold ph-barcode"></i> Kode paket</div></div>
+                <div class="stock-item-art ${tone}"><span class="stock-emoji" role="img" aria-label="Ikon stok">${icon}</span><span class="stock-art-spark">✦</span></div>
+                <div class="stock-item-info"><div class="stock-code-line"><span class="stock-code">${kode}</span><span class="stock-status ${low ? 'low' : 'ready'}">${low ? 'MENIPIS' : 'TERSEDIA'}</span></div><div class="stock-variant">${variant}</div><div class="stock-item-caption">▦ Kode paket</div></div>
                 <div class="stock-item-right"><div class="stock-qty-label">SISA STOK</div><div class="stock-qty ${low ? 'low' : ''}">${qty}</div><button type="button" class="stock-delete-btn" aria-label="Hapus stok ${kode}" onclick="hapusStokItem('${safeId}')"><i class="ph-bold ph-trash"></i></button></div>
               </div>`;
           });
           lStok.innerHTML = html;
       }, (error) => {
           const lStok = document.getElementById('list-stok');
-          if(lStok) lStok.innerHTML = '<div class="stock-empty"><i class="ph-duotone ph-warning-circle"></i><b>Stok gagal dimuat</b><small>Periksa koneksi lalu coba lagi.</small></div>';
+          if(lStok) lStok.innerHTML = '<div class="stock-empty"><span class="stock-empty-emoji" aria-hidden="true">⚠️</span><b>Stok gagal dimuat</b><small>Periksa koneksi lalu coba lagi.</small></div>';
           console.error('Gagal memuat stok:', error);
       });
     }
