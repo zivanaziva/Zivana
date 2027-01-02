@@ -1121,6 +1121,33 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 #tab-stok .stock-empty { display:grid;justify-items:center;gap:7px;padding:28px 12px;color:var(--text-muted);text-align:center; }
 #tab-stok .stock-empty i { font-size:38px;color:var(--primary); } #tab-stok .stock-empty b { color:var(--text-main);font-size:.95rem; } #tab-stok .stock-empty small { font-size:.75rem; }
 @media(max-width:390px){#tab-stok .stock-item-card{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:10px;}#tab-stok .stock-item-art{width:49px;height:49px;font-size:25px;border-radius:15px;}#tab-stok .stock-code{font-size:1rem;}#tab-stok .stock-qty{font-size:1.3rem;min-width:42px;padding:2px 6px;}#tab-stok .stock-section-heading small{font-size:.69rem;} }
+
+/* Mascot stok: CSS murni agar tidak pernah berubah menjadi teks fallback seperti 'und'. */
+#tab-stok .stock-item-art { isolation:isolate; }
+#tab-stok .stock-mascot { position:relative;display:block;width:37px;height:34px;border-radius:13px 13px 12px 12px;background:linear-gradient(145deg,#fff8e9,#e8b86f);border:2px solid rgba(112,69,35,.68);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),0 3px 0 rgba(91,56,29,.18);z-index:2; }
+#tab-stok .stock-mascot:before { content:'';position:absolute;left:5px;right:5px;top:5px;height:12px;border-radius:7px;background:rgba(255,255,255,.38); }
+#tab-stok .stock-mascot .mascot-eye { position:absolute;top:15px;width:4px;height:5px;border-radius:50%;background:#57351f;z-index:2; }
+#tab-stok .stock-mascot .mascot-eye.left {left:9px} #tab-stok .stock-mascot .mascot-eye.right {right:9px}
+#tab-stok .stock-mascot .mascot-cheek {position:absolute;top:21px;width:6px;height:3px;border-radius:50%;background:#e98d83;opacity:.9;z-index:2}
+#tab-stok .stock-mascot .mascot-cheek.left{left:4px} #tab-stok .stock-mascot .mascot-cheek.right{right:4px}
+#tab-stok .stock-mascot .mascot-mouth {position:absolute;left:15px;top:21px;width:7px;height:4px;border-bottom:2px solid #75452b;border-radius:0 0 8px 8px;z-index:2}
+#tab-stok .stock-mascot .mascot-ear {position:absolute;top:-7px;width:12px;height:13px;background:#f1c98d;border:2px solid #80552f;border-radius:8px 8px 3px 3px;z-index:-1}
+#tab-stok .stock-mascot .mascot-ear.left{left:1px;transform:rotate(-18deg)} #tab-stok .stock-mascot .mascot-ear.right{right:1px;transform:rotate(18deg)}
+#tab-stok .stock-mascot .mascot-bow {position:absolute;right:-7px;top:2px;width:10px;height:8px;background:#e78c83;border-radius:8px 2px 8px 2px;transform:rotate(25deg);border:1px solid rgba(120,50,50,.35)}
+#tab-stok .stock-mascot.bunny {border-radius:13px 13px 11px 11px}
+#tab-stok .stock-mascot.bunny .mascot-ear {height:19px;top:-15px;border-radius:9px 9px 5px 5px}
+#tab-stok .stock-mascot.robot {border-radius:8px;background:linear-gradient(145deg,#e5f4f6,#9fc8cf)}
+#tab-stok .stock-mascot.robot:after {content:'';position:absolute;left:15px;top:-8px;width:5px;height:7px;background:#6d9da5;border-radius:5px}
+#tab-stok .stock-mascot.robot .mascot-eye {width:5px;height:5px;background:#397d88}
+#tab-stok .stock-mascot.cat .mascot-ear {height:14px;width:14px;top:-9px;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;background:#f2bd9e}
+#tab-stok .stock-mascot.star {border-radius:45%;background:linear-gradient(145deg,#fff2b2,#efbd4d);transform:rotate(4deg)}
+#tab-stok .stock-mascot.star .mascot-ear {display:none}
+#tab-stok .stock-mascot.rocket {border-radius:50% 50% 12px 12px;background:linear-gradient(145deg,#e4edff,#8db3e8)}
+#tab-stok .stock-mascot.rocket .mascot-ear {display:none}
+#tab-stok .stock-mascot.rocket:after {content:'';position:absolute;bottom:-8px;left:12px;width:10px;height:10px;background:#e99b61;clip-path:polygon(0 0,100% 0,50% 100%)}
+#tab-stok .stock-art-spark {position:absolute;right:5px;bottom:4px;width:7px;height:7px;z-index:3}
+#tab-stok .stock-art-spark:before {content:'✦';font-size:11px;color:rgba(255,255,255,.95)}
+
 </style>
 </head>
 <body>
@@ -2458,29 +2485,20 @@ function muatKeuangan(){
           const totalLabel = document.getElementById('stock-total-label');
           if(totalLabel) totalLabel.textContent = snap.size + ' JENIS PAKET';
           if(snap.empty) { lStok.innerHTML = '<div class="stock-empty"><i class="ph-duotone ph-package"></i><b>Belum ada stok</b><small>Stok yang kamu tambahkan akan muncul di sini.</small></div>'; return; }
-          // Ikon SVG inline: tidak bergantung pada CDN/font eksternal.
-          const stockIcons = [
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15 24 6l17 9v19L24 43 7 34Z" fill="currentColor" opacity=".18"/><path d="M7 15 24 6l17 9-17 10Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M7 15v19l17 9V25M41 15v19l-17 9M15 11l17 10M24 25v18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h32v23H8z" rx="4" fill="currentColor" opacity=".18"/><path d="M6 18h36v24H6zM6 25h36M24 18v24M24 18c-10 0-13-11-6-11 5 0 6 7 6 11Zm0 0c10 0 13-11 6-11-5 0-6 7-6 11Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 29 35 8l5 5-21 27-8-3Z" fill="currentColor" opacity=".2"/><path d="M8 29 35 8l5 5-21 27-8-3ZM8 29l-3 10 10-2M27 17l5 5M34 10l4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><path d="m10 39-3 5m9-5 1 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 36h24a8 8 0 0 0 1-16 14 14 0 0 0-27-3 10 10 0 0 0 2 19Z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m18 25 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.2 11 12 1.7-8.6 8.3 2 12-10.6-5.7-10.6 5.7 2-12-8.6-8.3 12-1.7Z" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v8M24 35v8M5 24h8M35 24h8M10 10l6 6m16 16 6 6M38 10l-6 6M16 32l-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="8" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.7"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 15 17-9 17 9v19l-17 9L7 34Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="m7 15 17 10 17-10M24 25v18M16 10l17 10" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
-            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 17h20a8 8 0 0 1 8 8v10a5 5 0 0 1-8 4l-5-5H19l-5 5a5 5 0 0 1-8-4V25a8 8 0 0 1 8-8Z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2.7"/><path d="M15 24v10m-5-5h10m13-3h.1m5 6h.1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
-          ];
+          // Maskot stok dibuat dari elemen HTML + CSS murni (tanpa font ikon, emoji, SVG, atau CDN).
+          const stockMascots = ['bear','bunny','robot','cat','star','rocket'];
           const stockColors = ['gold','violet','blue','green','rose','orange'];
           snap.forEach((doc, index) => {
               let item = doc.data() || {}, id = doc.id;
               const qty = Math.max(0, Number(item.stok) || 0);
               const low = qty <= 5;
-              const icon = stockIcons[index % stockIcons.length];
+              const mascot = stockMascots[index % stockMascots.length];
               const tone = stockColors[index % stockColors.length];
               const kode = escapeHTML(item.kode || 'TANPA KODE');
               const variant = escapeHTML(item.variant || 'Tanpa variant');
               const safeId = String(id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
               html += `<div class="stock-item-card">
-                <div class="stock-item-art ${tone}">${icon}<span class="stock-art-spark">✦</span></div>
+                <div class="stock-item-art ${tone}"><span class="stock-mascot ${mascot}" aria-hidden="true"><i class="mascot-ear left"></i><i class="mascot-ear right"></i><i class="mascot-eye left"></i><i class="mascot-eye right"></i><i class="mascot-cheek left"></i><i class="mascot-cheek right"></i><i class="mascot-mouth"></i><i class="mascot-bow"></i></span><span class="stock-art-spark" aria-hidden="true"></span></div>
                 <div class="stock-item-info"><div class="stock-code-line"><span class="stock-code">${kode}</span><span class="stock-status ${low ? 'low' : 'ready'}">${low ? 'MENIPIS' : 'TERSEDIA'}</span></div><div class="stock-variant">${variant}</div><div class="stock-item-caption"><i class="ph-bold ph-barcode"></i> Kode paket</div></div>
                 <div class="stock-item-right"><div class="stock-qty-label">SISA STOK</div><div class="stock-qty ${low ? 'low' : ''}">${qty}</div><button type="button" class="stock-delete-btn" aria-label="Hapus stok ${kode}" onclick="hapusStokItem('${safeId}')"><i class="ph-bold ph-trash"></i></button></div>
               </div>`;
