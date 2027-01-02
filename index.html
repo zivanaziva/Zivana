@@ -1102,10 +1102,9 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 #tab-stok .stock-items-list { display:grid;gap:12px;margin-top:16px; }
 #tab-stok .stock-item-card { display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px;border:1.7px solid color-mix(in srgb,var(--primary) 48%,#fff);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel-bg) 94%,#fff),color-mix(in srgb,var(--panel-bg) 82%,#ead2ad));box-shadow:0 4px 0 color-mix(in srgb,var(--pill-shadow,var(--primary)) 78%,transparent),0 7px 15px rgba(75,48,25,.07);min-width:0; }
 #tab-stok .stock-item-art { position:relative;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;font-size:30px;overflow:hidden;border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 2px 5px rgba(255,255,255,.65),0 3px 6px rgba(70,45,25,.12); }
+#tab-stok .stock-item-art svg { width:36px;height:36px;display:block;position:relative;z-index:1; }
 #tab-stok .stock-item-art:after { content:'';position:absolute;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);top:-20px;right:-12px; }
 #tab-stok .stock-item-art.gold{background:linear-gradient(145deg,#ffe7b5,#d99b43);color:#81501e} #tab-stok .stock-item-art.violet{background:linear-gradient(145deg,#eadbff,#aa83d8);color:#603b8d} #tab-stok .stock-item-art.blue{background:linear-gradient(145deg,#d6eaff,#78a9d7);color:#285a91} #tab-stok .stock-item-art.green{background:linear-gradient(145deg,#d9f2d9,#85bd91);color:#286b3d} #tab-stok .stock-item-art.rose{background:linear-gradient(145deg,#ffe0dc,#d88d82);color:#8c4038} #tab-stok .stock-item-art.orange{background:linear-gradient(145deg,#ffe1c5,#e69b60);color:#884a1c}
-#tab-stok .stock-item-art .stock-emoji { position:relative;z-index:1;display:block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:34px;line-height:1;transform:translateY(-1px);filter:drop-shadow(0 2px 1px rgba(80,50,20,.12)); }
-#tab-stok .stock-empty-emoji { font-size:42px;line-height:1.2;display:block; }
 #tab-stok .stock-art-spark { position:absolute;right:5px;bottom:2px;font-size:12px;color:rgba(255,255,255,.9); }
 #tab-stok .stock-item-info { min-width:0; }
 #tab-stok .stock-code-line { display:flex;align-items:center;gap:7px;flex-wrap:wrap; }
@@ -1121,7 +1120,7 @@ input[type="range"]#opacity-slider::-moz-range-thumb {
 #tab-stok .stock-delete-btn { width:32px;height:32px;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(177,73,61,.35);background:rgba(190,75,63,.09);color:#ad5148;font-size:16px;margin-top:3px; }
 #tab-stok .stock-empty { display:grid;justify-items:center;gap:7px;padding:28px 12px;color:var(--text-muted);text-align:center; }
 #tab-stok .stock-empty i { font-size:38px;color:var(--primary); } #tab-stok .stock-empty b { color:var(--text-main);font-size:.95rem; } #tab-stok .stock-empty small { font-size:.75rem; }
-@media(max-width:390px){#tab-stok .stock-item-card{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:10px;}#tab-stok .stock-item-art{width:49px;height:49px;font-size:25px;border-radius:15px;}#tab-stok .stock-item-art .stock-emoji{font-size:28px;}#tab-stok .stock-code{font-size:1rem;}#tab-stok .stock-qty{font-size:1.3rem;min-width:42px;padding:2px 6px;}#tab-stok .stock-section-heading small{font-size:.69rem;} }
+@media(max-width:390px){#tab-stok .stock-item-card{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:10px;}#tab-stok .stock-item-art{width:49px;height:49px;font-size:25px;border-radius:15px;}#tab-stok .stock-code{font-size:1rem;}#tab-stok .stock-qty{font-size:1.3rem;min-width:42px;padding:2px 6px;}#tab-stok .stock-section-heading small{font-size:.69rem;} }
 </style>
 </head>
 <body>
@@ -2458,8 +2457,18 @@ function muatKeuangan(){
           if(!lStok) return;
           const totalLabel = document.getElementById('stock-total-label');
           if(totalLabel) totalLabel.textContent = snap.size + ' JENIS PAKET';
-          if(snap.empty) { lStok.innerHTML = '<div class="stock-empty"><span class="stock-empty-emoji" aria-hidden="true">📦</span><b>Belum ada stok</b><small>Stok yang kamu tambahkan akan muncul di sini.</small></div>'; return; }
-          const stockIcons = ['📦','🎁','🚀','☁️','⭐','🎉','🧸','🎈'];
+          if(snap.empty) { lStok.innerHTML = '<div class="stock-empty"><i class="ph-duotone ph-package"></i><b>Belum ada stok</b><small>Stok yang kamu tambahkan akan muncul di sini.</small></div>'; return; }
+          // Ikon SVG inline: tidak bergantung pada CDN/font eksternal.
+          const stockIcons = [
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 15 24 6l17 9v19L24 43 7 34Z" fill="currentColor" opacity=".18"/><path d="M7 15 24 6l17 9-17 10Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M7 15v19l17 9V25M41 15v19l-17 9M15 11l17 10M24 25v18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h32v23H8z" rx="4" fill="currentColor" opacity=".18"/><path d="M6 18h36v24H6zM6 25h36M24 18v24M24 18c-10 0-13-11-6-11 5 0 6 7 6 11Zm0 0c10 0 13-11 6-11-5 0-6 7-6 11Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 29 35 8l5 5-21 27-8-3Z" fill="currentColor" opacity=".2"/><path d="M8 29 35 8l5 5-21 27-8-3ZM8 29l-3 10 10-2M27 17l5 5M34 10l4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><path d="m10 39-3 5m9-5 1 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 36h24a8 8 0 0 0 1-16 14 14 0 0 0-27-3 10 10 0 0 0 2 19Z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m18 25 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.2 11 12 1.7-8.6 8.3 2 12-10.6-5.7-10.6 5.7 2-12-8.6-8.3 12-1.7Z" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v8M24 35v8M5 24h8M35 24h8M10 10l6 6m16 16 6 6M38 10l-6 6M16 32l-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="8" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="2.7"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 15 17-9 17 9v19l-17 9L7 34Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="m7 15 17 10 17-10M24 25v18M16 10l17 10" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>',
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 17h20a8 8 0 0 1 8 8v10a5 5 0 0 1-8 4l-5-5H19l-5 5a5 5 0 0 1-8-4V25a8 8 0 0 1 8-8Z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2.7"/><path d="M15 24v10m-5-5h10m13-3h.1m5 6h.1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+          ];
           const stockColors = ['gold','violet','blue','green','rose','orange'];
           snap.forEach((doc, index) => {
               let item = doc.data() || {}, id = doc.id;
@@ -2471,15 +2480,15 @@ function muatKeuangan(){
               const variant = escapeHTML(item.variant || 'Tanpa variant');
               const safeId = String(id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
               html += `<div class="stock-item-card">
-                <div class="stock-item-art ${tone}"><span class="stock-emoji" role="img" aria-label="Ikon stok">${icon}</span><span class="stock-art-spark">✦</span></div>
-                <div class="stock-item-info"><div class="stock-code-line"><span class="stock-code">${kode}</span><span class="stock-status ${low ? 'low' : 'ready'}">${low ? 'MENIPIS' : 'TERSEDIA'}</span></div><div class="stock-variant">${variant}</div><div class="stock-item-caption">▦ Kode paket</div></div>
+                <div class="stock-item-art ${tone}">${icon}<span class="stock-art-spark">✦</span></div>
+                <div class="stock-item-info"><div class="stock-code-line"><span class="stock-code">${kode}</span><span class="stock-status ${low ? 'low' : 'ready'}">${low ? 'MENIPIS' : 'TERSEDIA'}</span></div><div class="stock-variant">${variant}</div><div class="stock-item-caption"><i class="ph-bold ph-barcode"></i> Kode paket</div></div>
                 <div class="stock-item-right"><div class="stock-qty-label">SISA STOK</div><div class="stock-qty ${low ? 'low' : ''}">${qty}</div><button type="button" class="stock-delete-btn" aria-label="Hapus stok ${kode}" onclick="hapusStokItem('${safeId}')"><i class="ph-bold ph-trash"></i></button></div>
               </div>`;
           });
           lStok.innerHTML = html;
       }, (error) => {
           const lStok = document.getElementById('list-stok');
-          if(lStok) lStok.innerHTML = '<div class="stock-empty"><span class="stock-empty-emoji" aria-hidden="true">⚠️</span><b>Stok gagal dimuat</b><small>Periksa koneksi lalu coba lagi.</small></div>';
+          if(lStok) lStok.innerHTML = '<div class="stock-empty"><i class="ph-duotone ph-warning-circle"></i><b>Stok gagal dimuat</b><small>Periksa koneksi lalu coba lagi.</small></div>';
           console.error('Gagal memuat stok:', error);
       });
     }
